@@ -1,0 +1,67 @@
+[package]
+name = "whosmailing-imap"
+description = "WhosMailing IMAP: read-only Gmail session over implicit TLS with XOAUTH2, SPECIAL-USE mailbox roles, EXAMINE counters"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+whosmailing-net = { workspace = true }
+whosmailing-headers = { workspace = true }
+async-imap = { workspace = true }
+tokio = { workspace = true, features = ["rt", "net", "time", "io-util"] }
+tokio-rustls = { workspace = true }
+rustls = { workspace = true }
+zeroize = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+whosmailing-fake-imap = { workspace = true }
+whosmailing-net = { workspace = true, features = ["fake-endpoints"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time"] }
+base64 = { workspace = true }
+# `Endpoints::fake` takes a `Url` (already in the tree: the engine, auth and net use it).
+url = { workspace = true }
+proptest = { workspace = true }
+criterion = { workspace = true }
+
+[[test]]
+name = "fetch_changes"
+path = "tests/fetch/fetch_changes.rs"
+
+[[test]]
+name = "fetch_hostile"
+path = "tests/fetch/fetch_hostile.rs"
+
+[[test]]
+name = "fetch_parse"
+path = "tests/fetch/fetch_parse.rs"
+
+[[test]]
+name = "fetch_session"
+path = "tests/fetch/fetch_session.rs"
+
+[[test]]
+name = "fetch_sync_session"
+path = "tests/fetch/fetch_sync_session.rs"
+
+[[test]]
+name = "search_hostile"
+path = "tests/fetch/search_hostile.rs"
+
+[[test]]
+name = "search_parse"
+path = "tests/fetch/search_parse.rs"
+
+[[bench]]
+name = "fetch"
+harness = false
+
+[[bench]]
+name = "trash"
+harness = false
+
+[lints]
+workspace = true

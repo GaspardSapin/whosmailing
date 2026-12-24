@@ -1,0 +1,34 @@
+[package]
+name = "whosmailing-store"
+description = "WhosMailing SQLite persistence: schema, migrations, model save/load, scan state, trash"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+bench = false                   # Criterion options go to the bench target only
+
+[dependencies]
+whosmailing-model = { workspace = true, features = ["parallel", "serde"] }
+rusqlite = { workspace = true, features = ["limits", "hooks"] } # limits: set_limit (SEC-a); hooks: progress_handler (load time budget)
+directories = { workspace = true }
+thiserror = { workspace = true }
+sha2 = { workspace = true }       # the batch digest of spec 07 section 7.3 (pure function, no I/O); already in the tree
+
+# `O_NOFOLLOW` and `ELOOP` for the `<db>.lock` file (src/lock.rs, spec 04 A5); constants only, no FFI call.
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+proptest = { workspace = true }
+criterion = { workspace = true }
+
+[[bench]]
+name = "store"
+harness = false
+
+[lints]
+workspace = true

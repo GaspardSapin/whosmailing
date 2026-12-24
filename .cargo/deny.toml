@@ -1,0 +1,85 @@
+# cargo-deny 0.20 policy (G11). Run with `make security` (cargo deny check).
+# Lint levels: deny = error (check fails), warn = reported only.
+
+[graph]
+# The wasm32 build of model and headers is a CI gate, so check every target.
+all-features = false
+no-default-features = false
+
+[advisories]
+# Known vulnerabilities (RustSec) always fail the check; no ignore is configured.
+ignore = []
+# cargo-deny 0.20 has no lint level for unmaintained crates, only a scope. Every
+# dependency is checked, and `make security` passes `-W unmaintained` so that an
+# unmaintained crate is reported as a warning and does not fail the build.
+unmaintained = "all"
+yanked = "deny"
+
+[licenses]
+# The licenses actually present in the dependency tree (`cargo deny list`, 2026-12-02).
+# Dual-licensed crates (MIT OR Apache-2.0, r-efi, memchr) pass when one side is allowed.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-3-Clause",
+    "Zlib",
+    "MPL-2.0", # option-ext (file-level copyleft, used unmodified); the Public Suffix List data of psl
+    "Unicode-3.0",
+    "ISC", # step 3 (spec 03 section 12): rustls, rustls-webpki, aws-lc-rs / aws-lc-sys, untrusted, hyper-rustls
+    "CDLA-Permissive-2.0", # step 3: webpki-roots, webpki-root-certs (Mozilla root data; notice duty in DEPENDANCE.md)
+]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "warn"
+# Workspace crates are `publish = false` path dependencies without a version; every
+# registry dependency must still carry a version requirement.
+wildcards = "deny"
+allow-wildcard-paths = true
+highlight = "all"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
+
+# WhosMailing's own crates are AGPL-3.0-only (the project license); the policy above
+# covers third-party dependencies only, so the copyleft license is allowed for these names.
+[[licenses.exceptions]]
+allow = ["AGPL-3.0-only"]
+crate = "whosmailing-model"
+[[licenses.exceptions]]
+allow = ["AGPL-3.0-only"]
+crate = "whosmailing-headers"
+[[licenses.exceptions]]
+allow = ["AGPL-3.0-only"]
+crate = "whosmailing-store"
+[[licenses.exceptions]]
+allow = ["AGPL-3.0-only"]
+crate = "whosmailing-cli"
+[[licenses.exceptions]]
+allow = ["AGPL-3.0-only"]
+crate = "whosmailing-bridge"
+[[licenses.exceptions]]
+allow = ["AGPL-3.0-only"]
+crate = "whosmailing-wasm"
+[[licenses.exceptions]]
+allow = ["AGPL-3.0-only"]
+crate = "whosmailing-app"
+[[licenses.exceptions]]
+allow = ["AGPL-3.0-only"]
+crate = "whosmailing-net"
+[[licenses.exceptions]]
+allow = ["AGPL-3.0-only"]
+crate = "whosmailing-auth"
+[[licenses.exceptions]]
+allow = ["AGPL-3.0-only"]
+crate = "whosmailing-imap"
+[[licenses.exceptions]]
+allow = ["AGPL-3.0-only"]
+crate = "whosmailing-engine"
+[[licenses.exceptions]]
+allow = ["AGPL-3.0-only"]
+crate = "whosmailing-fake-imap"

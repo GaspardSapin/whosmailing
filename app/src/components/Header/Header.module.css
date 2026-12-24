@@ -1,0 +1,165 @@
+/* The header measures itself (spec 12): the sidebar and the detail panel decide how much room it has, not the
+   window. It is raised so the language menu drops over the level below. */
+.header {
+  position: relative;
+  z-index: 15;
+  flex: none;
+  container: header / inline-size;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--header-height);
+  padding: 0 14px 0 16px;
+}
+
+.row > * {
+  align-self: center;
+}
+
+.row > :nth-child(2) {
+  align-self: flex-start;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-segment);
+  color: var(--text-secondary);
+}
+
+.start {
+  margin-right: -3px;
+}
+
+.end {
+  margin-left: -4px;
+}
+
+.toggle:hover {
+  color: var(--text);
+}
+
+.trash {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: none;
+  width: 232px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-main);
+  color: var(--text-secondary);
+  text-align: start;
+  cursor: pointer;
+}
+
+.trash[aria-disabled="true"] {
+  cursor: default;
+}
+
+.trashTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.tracks {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 8px;
+}
+
+.trackDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.blue {
+  background: var(--focus);
+}
+
+.orange {
+  background: var(--warn);
+}
+
+.bar {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--bg-raised);
+}
+
+.figure {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Widest: the trash card, with its two tracks when a draft is staged (same width without). Then, by the header's own width, so the breadcrumb (current level
+   and size) stays readable next to the language button:
+   - under 940px the card keeps its icon and title only;
+   - under 720px it keeps its icon only (the title stays for screen readers) and the spacing tightens;
+   - under 600px the header takes two rows, the breadcrumb alone on the first one with the sidebar toggle. */
+@container header (max-width: 939px) {
+  .trash {
+    width: auto;
+  }
+  .tracks {
+    display: none;
+  }
+}
+
+@container header (max-width: 719px) {
+  .row {
+    gap: 8px;
+    padding: 0 8px 0 10px;
+  }
+  .trash {
+    width: 40px;
+    padding: 0;
+  }
+  .trashTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@container header (max-width: 599px) {
+  .row {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding-bottom: 8px;
+  }
+  .row > :nth-child(2) {
+    flex: 1 1 calc(100% - 60px);
+  }
+  .row > :nth-child(3) {
+    margin-left: auto;
+  }
+}

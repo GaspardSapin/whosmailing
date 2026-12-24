@@ -1,0 +1,51 @@
+.box {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  border-radius: var(--radius-segment);
+  background: var(--bg-raised);
+  color: var(--text-muted);
+}
+
+.icon,
+.clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 32px;
+  flex: none;
+  color: inherit;
+}
+
+.input {
+  width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 13px;
+  color: var(--text);
+  transition: width 120ms ease;
+}
+
+.box:focus-within .input,
+.filled .input {
+  width: 130px;
+}
+
+@container header (max-width: 719px) {
+  .box:focus-within .input,
+  .filled .input {
+    width: 100px;
+  }
+}
+
+.box:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}

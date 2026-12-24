@@ -1,0 +1,62 @@
+/* The language button of the start-up and failure screens, at the top right. */
+.screen > .corner {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg-main);
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.message {
+  max-width: 460px;
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.retry {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: var(--radius-button);
+  background: var(--btn-light);
+  color: var(--btn-light-ink);
+  font-weight: 500;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--bar-dim);
+  border-top-color: var(--text);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+}

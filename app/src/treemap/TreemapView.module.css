@@ -1,0 +1,18 @@
+/* The treemap fills its parent (position: relative, definite size). */
+.container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  outline-offset: -2px;
+  border-radius: var(--radius-tile);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}

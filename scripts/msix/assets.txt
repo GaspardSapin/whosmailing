@@ -1,0 +1,21 @@
+# The visual assets of the package: file name under Assets/, then width and height in pixels (square).
+# Every file is scaled from app/src-tauri/icons/icon.png by scripts/msix.py. Lines starting with `#` are ignored.
+# The base names are the ones the manifest names; the qualified ones are found through resources.pri (makepri.exe).
+Square44x44Logo.png 44
+Square44x44Logo.scale-200.png 88
+Square44x44Logo.scale-400.png 176
+Square44x44Logo.targetsize-16_altform-unplated.png 16
+Square44x44Logo.targetsize-24_altform-unplated.png 24
+Square44x44Logo.targetsize-32_altform-unplated.png 32
+Square44x44Logo.targetsize-48_altform-unplated.png 48
+Square44x44Logo.targetsize-256_altform-unplated.png 256
+Square44x44Logo.targetsize-16_altform-lightunplated.png 16
+Square44x44Logo.targetsize-24_altform-lightunplated.png 24
+Square44x44Logo.targetsize-32_altform-lightunplated.png 32
+Square44x44Logo.targetsize-48_altform-lightunplated.png 48
+Square44x44Logo.targetsize-256_altform-lightunplated.png 256
+Square150x150Logo.png 150
+Square150x150Logo.scale-200.png 300
+StoreLogo.png 50
+StoreLogo.scale-200.png 100
+StoreLogo.scale-400.png 200

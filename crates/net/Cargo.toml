@@ -1,0 +1,32 @@
+[package]
+name = "whosmailing-net"
+description = "WhosMailing network foundation: Secret, the endpoint allow-list and the one TLS configuration shared by auth, imap and the fake server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+default = []
+# Test-only: lets `Endpoints::fake` point the code at a fake server (adds a trust anchor, never disables validation).
+# Never a default feature and never enabled through a normal dependency (`make check-net`, spec 03 I1 and I7).
+fake-endpoints = []
+
+[dependencies]
+rustls = { workspace = true }
+webpki-roots = { workspace = true }
+zeroize = { workspace = true }
+url = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+# The crate itself with the test-only feature, so that `cargo test -p whosmailing-net` always runs the fake-endpoint
+# tests (`tests/tls_validation.rs`), not only when another package of the same command enables the feature.
+whosmailing-net = { workspace = true, features = ["fake-endpoints"] }
+rcgen = { workspace = true }
+tokio = { workspace = true, features = ["rt", "net", "io-util", "macros"] }
+tokio-rustls = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,31 @@
+[package]
+name = "whosmailing-headers"
+description = "WhosMailing header parsing: addresses, registrable domains, header blocks, Date fallback (pure, wasm-compatible)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+default = []
+serde = ["dep:serde"]
+
+[dependencies]
+mail-parser = { workspace = true }
+psl = { workspace = true }
+idna = { workspace = true }
+unicode-security = { workspace = true }
+unicode-normalization = { workspace = true }
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+criterion = { workspace = true }
+
+[[bench]]
+name = "parse"
+harness = false
+
+[lints]
+workspace = true

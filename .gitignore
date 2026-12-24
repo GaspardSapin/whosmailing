@@ -1,0 +1,80 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+.claude/settings.local.json
+
+# Environments
+venv/
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Build artifacts (Cargo, and the Tauri / Vite UI of step 2)
+target/
+dist/
+build/
+coverage/
+
+# UI of step 2 (spec 02-ui.md section 15): npm packages, Vite output, wasm-bindgen output, Tauri generated schemas.
+# (`node_modules/` and `dist/` above already match anywhere; the explicit paths document it.)
+app/node_modules
+app/dist
+app/wasm-pkg
+app/src-tauri/gen
+
+# TypeScript incremental build info (tsc --noEmit writes none today)
+*.tsbuildinfo
+
+# Caches
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local WhosMailing data: databases, their SQLite side files, the `<db>.lock` advisory lock file of `demo generate`
+# (named after a *.db database; a database with another extension leaves a visible `<name>.lock`),
+# backups made by `demo generate --force`
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.db.lock
+*.db.bak*
+*.mscol
+# The one database that is versioned: the compat fixture of spec 11 (fake data only, crates/store/tests/fixtures/README.md)
+!crates/store/tests/fixtures/db_0_10_0.db
+
+# Google OAuth client files (step 3): the client id and secret come from the environment or from the user's
+# config directory, never from the repository. `target/fake-gmail.json` and `target/real.db` (the databases of the
+# fake-Gmail runs and of the real-account check) are already under `target/` and covered by `*.db`.
+oauth-client*.json
+client_secret*.json
+# The connection file of `make fake-gmail` if it is written outside `target/`, and the plaintext credential directory
+# the `fake-endpoints` CLI build keeps beside it (`<file>.credentials/`: fake tokens, but never in git).
+*.fake-gmail.json
+fake-gmail.json
+fake-gmail.json.credentials/
+*.credentials/
+
+# Scratch files
+scratch/
+tmp/
+*.tmp
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# NOT ignored on purpose (do not add them here):
+#   crates/*/tests/proptest-regressions/  committed counterexamples, replayed by every test run
+#   docs/bench/*.json                     recorded benchmark results
+#   Cargo.lock                            this workspace ships a binary and a desktop app (so no `*.lock` rule above)
+#   .claude/agents/                       versioned role definitions (only .claude/settings.local.json is ignored)

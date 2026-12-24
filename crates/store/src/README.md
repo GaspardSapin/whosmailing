@@ -1,0 +1,22 @@
+# crates/store/src
+
+Sources of `whosmailing-store` (spec `01-core-model.md` (working notes, not published) §5).
+
+| File | Contents |
+|---|---|
+| `lib.rs` | `Store`, `StoreError` (`From<rusqlite::Error>`: `SQLITE_NOMEM` -> `Io(OutOfMemory)`), `SaveStats`, `BATCH_ROWS`, watermarks, `meta`/`set_meta`, `message_count`, `clear_model`, re-exports |
+| `db.rs` | open (read-write / read-write without creating = `open_existing` / read-only / in-memory) and its validation order, pragmas, default path, watermark read (incl. hosts without a domain), `meta` table |
+| `harden.rs` | hostile-file defences: connection hardening (defensive, limits), time `Budget` (progress handler + watchdog thread that interrupts the connection; nestable guards), size check, `quick_check`, `payload_cap` (G19), header pre-check before a read-only open (G18), absolute paths, NTFS-stream and reparse-point refusal (Windows), Unix 0700/0600 creation and tightening of existing files |
+| `schema.rs` | DDL v1, `MIGRATIONS`, `SCHEMA_VERSION`, `APPLICATION_ID`, `identify` (`user_version`, foreign-file detection), `migrate`, `verify_schema` (exact objects; ASCII-only SQL, only ASCII whitespace folded) |
+| `write.rs` | dictionaries by watermark (+ late host → domain links, length caps), batched row upserts, `persist_rows`, `persist_chunk`, `persist_updates`, `delete_messages`, `save_model`, WAL checkpoint (`Store::checkpoint`, public since step 4); crash-simulation unit test |
+| `load.rs` | `load_model`: one read transaction; dictionaries through the fallible `try_push_*` (gap → `Corrupt`, length caps, cumulative payload cap = file size), rows via `Model::push_raw` (strictly increasing keys, row count capped by file size, chunked `try_reserve`, no `count(*)`), attachments by merge join |
+| `scan_state.rs` | accounts (`ensure_account`, step 3 `list_accounts` / `account_by_email` / `account_email`, `AccountRow`, `MAX_ACCOUNTS`), mailboxes, `MailboxState`, scan chunks (`plan_chunks`, `pending_chunks`, `reset_mailbox`); step 4: `MailboxRow`, `ChunkSummary`, `list_mailboxes`, `chunk_summary` (iterates the rows, no `count(*)`), `mark_chunk_failed` (state 0 to 2, the convention of spec 04 A4: no `CHECK`, no migration), `requeue_failed_chunks` (2 to 0), all under `read_guard` / `harden::hostile` (spec 04 section 7) |
+| `lock.rs` | step 4: `DbLock`, `LockError`: the advisory lock on the sidecar `<db>.lock` (`File::try_lock`, never waits, `O_NOFOLLOW` + `O_NONBLOCK` on Unix, reparse-point refusal on Windows, regular file only), moved from the CLI (spec 04 A5, invariant I13) |
+| `trash.rs` | `TrashMoveItem`, `ItemState` (codes 0 to 6), `BatchState`, batches and items; step 7 (spec 07 section 7.4, no migration): `create_trash_plan` (one transaction, supersedes Drafts), `trash_move_digest`, `trash_move_rule_json`, `trash_move_set_classes`, `trash_move_mark_sending`, `trash_move_apply_moved` (I40: one transaction, rows removed, `exists_count` lowered, sync base untouched), `trash_move_requeue`, `trash_move_counts` (`TrashMoveCounts`, `StateTotal`), `list_trash_move_batches` (`TrashBatchRow`), `trash_move_discard_draft`, `trash_move_expire_drafts`, `draft_expired`; every read under `read_guard` and validated (`Corrupt`), `rule_json` bounded to 64 KiB |
+| `trash_move_digest.rs` | the digest of spec 07 section 7.3 (`digest_items`, `SHA-256`, pure) and its encodings: `digest_to_hex`, `digest_from_hex`, `confirm_code` (12 hex), `is_confirm_code` |
+| `attach_state.rs` | step 6 (spec 06 section 9, no migration, DML only): `Store::reset_attachments(mailbox)` (one transaction: clears bits 6 and 7 of `messages.flags` and deletes the mailbox's `attachments` rows and bumps `attachments.rev.<mailbox>` in the same transaction), `unscanned_live_rows`, the hints `attachments_rev` / `bump_attachments_rev` and `attachments_done_at` / `set_attachments_done_at` (`meta` keys `attachments.rev.<mailbox>`, `attachments.done_at.<mailbox>`; a missing or hostile value reads as `0` / `None`, never an error), `attachment_row_counts` (`AttachRowCounts`: rows, scanned, with attachments, under the read guard) |
+| `usage.rs` | IMAP bytes per account/day, quota |
+
+Every public read outside open/load goes through `Store::read_guard` (time budget, F6); `harden.rs` also holds the value-limit constants (`MAX_TEXT_BYTES`, `MAX_LABEL_SET_MEMBERS`, `MAX_FREE_TEXT_BYTES`) and `push_bounded`.
+
+No `snapshot.rs`: the 1M reload measured 0.64 s, now about 0.37 s (< 2 s), so the memory-mapped snapshot of §5.3 is not triggered.

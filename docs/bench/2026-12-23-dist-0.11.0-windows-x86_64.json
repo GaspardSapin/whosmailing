@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-23",
+  "version": "0.11.0",
+  "os": "windows",
+  "arch": "x86_64",
+  "sizesBytes": {
+    "WhosMailing-0.11.0-windows-x86_64.zip": 13205153,
+    "WhosMailing_0.11.0_x64-setup.exe": 5935957,
+    "whosmailing-0.11.0-source.tar.gz": 4769779,
+    "whosmailing-app.exe": 19209216
+  },
+  "targets": {
+    "exeBytes": 14680064,
+    "artifactBytes": 12582912,
+    "versionMs": 100
+  },
+  "versionMs": 16.1,
+  "smoke": "passed"
+}

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Reject commit messages co-signed by an AI tool.
+# Install: cp assets/git-hooks/commit-msg .git/hooks/ && chmod +x .git/hooks/commit-msg
+if grep -qiE 'co-authored-by:.*(claude|anthropic|copilot|cursor|gpt)|generated with .*claude|\xf0\x9f\xa4\x96' "$1"; then
+    echo "commit rejected: the message contains an AI co-author mention." >&2
+    echo "Remove the Co-Authored-By line / the 'Generated with' notice and try again." >&2
+    exit 1
+fi
+exit 0

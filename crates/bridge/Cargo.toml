@@ -1,0 +1,27 @@
+[package]
+name = "whosmailing-bridge"
+description = "WhosMailing UI bridge: wire DTOs, Session, display enrichment, error codes, shared by the wasm and Tauri backends (pure, wasm-compatible)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+default = []
+parallel = ["whosmailing-model/parallel"]  # the Tauri shell enables it, the wasm build does not
+ts = ["dep:ts-rs"]                      # TypeScript type generation, used only by `make types`
+
+[dependencies]
+whosmailing-model = { workspace = true }
+whosmailing-headers = { workspace = true }
+serde = { workspace = true }
+# float_roundtrip: normalize_response re-parses f64 (shareOfLevel) and must not move the last digit.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+ts-rs = { workspace = true, optional = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints]
+workspace = true

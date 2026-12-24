@@ -1,0 +1,53 @@
+.shell {
+  position: relative;
+  display: flex;
+  height: 100%;
+  background: var(--bg-main);
+}
+
+.sidebar {
+  flex: none;
+  width: var(--sidebar-width);
+  background: var(--bg-sidebar);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Treemap area: side margin 22, bottom margin 4 (spec 7). */
+.level {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 22px 4px;
+}
+
+.detail {
+  flex: none;
+  width: var(--detail-width);
+  overflow: hidden;
+  box-shadow: inset 1px 0 0 var(--border);
+  background: var(--bg-panel);
+}
+
+@media (max-width: 899px) {
+  .sidebar,
+  .detail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 20;
+    box-shadow: 0 0 40px rgb(0 0 0 / 60%);
+  }
+  .sidebar {
+    left: 0;
+  }
+  .detail {
+    right: 0;
+  }
+}

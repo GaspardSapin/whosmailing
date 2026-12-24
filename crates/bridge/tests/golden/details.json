@@ -1,0 +1,1113 @@
+{
+  "detail_domain": {
+    "ok": {
+      "attachments": {
+        "archives": {
+          "bytes": 8609893,
+          "count": 32
+        },
+        "images": {
+          "bytes": 7918195,
+          "count": 54
+        },
+        "other": {
+          "bytes": 8641686,
+          "count": 35
+        },
+        "pdf": {
+          "bytes": 12915323,
+          "count": 42
+        },
+        "scanned": 212,
+        "withAttachments": 139
+      },
+      "firstYear": 2011,
+      "lastYear": 2026,
+      "node": {
+        "axis": "domain",
+        "bytes": 162502581,
+        "color": "#de7cb2",
+        "count": 357,
+        "displayLabel": "apple.com",
+        "drillable": true,
+        "firstDay": 14985,
+        "hostKind": "dns",
+        "impersonates": false,
+        "key": 1,
+        "label": "apple.com",
+        "lastDay": 20815,
+        "sublabel": null,
+        "suspicious": false,
+        "unread": 112
+      },
+      "perYear": [
+        {
+          "bytes": 13547816,
+          "count": 31,
+          "year": 2011
+        },
+        {
+          "bytes": 10102345,
+          "count": 19,
+          "year": 2012
+        },
+        {
+          "bytes": 8118455,
+          "count": 18,
+          "year": 2013
+        },
+        {
+          "bytes": 12975495,
+          "count": 27,
+          "year": 2014
+        },
+        {
+          "bytes": 13113304,
+          "count": 24,
+          "year": 2015
+        },
+        {
+          "bytes": 7493815,
+          "count": 16,
+          "year": 2016
+        },
+        {
+          "bytes": 13262839,
+          "count": 30,
+          "year": 2017
+        },
+        {
+          "bytes": 8392470,
+          "count": 17,
+          "year": 2018
+        },
+        {
+          "bytes": 9994306,
+          "count": 20,
+          "year": 2019
+        },
+        {
+          "bytes": 9826664,
+          "count": 24,
+          "year": 2020
+        },
+        {
+          "bytes": 10282050,
+          "count": 25,
+          "year": 2021
+        },
+        {
+          "bytes": 6949048,
+          "count": 21,
+          "year": 2022
+        },
+        {
+          "bytes": 9765188,
+          "count": 22,
+          "year": 2023
+        },
+        {
+          "bytes": 7641322,
+          "count": 18,
+          "year": 2024
+        },
+        {
+          "bytes": 13516222,
+          "count": 27,
+          "year": 2025
+        },
+        {
+          "bytes": 7521242,
+          "count": 18,
+          "year": 2026
+        }
+      ],
+      "shareOfLevel": 0.14448873107338384,
+      "topSenders": [
+        {
+          "axis": "sender",
+          "bytes": 68799989,
+          "color": "#de7cb2",
+          "count": 145,
+          "displayLabel": "news@news.apple.com",
+          "drillable": false,
+          "firstDay": 14985,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 4,
+          "label": "news@news.apple.com",
+          "lastDay": 20797,
+          "sublabel": "Apple News",
+          "suspicious": false,
+          "unread": 50
+        },
+        {
+          "axis": "sender",
+          "bytes": 67953099,
+          "color": "#de7cb2",
+          "count": 146,
+          "displayLabel": "store@apple.com",
+          "drillable": false,
+          "firstDay": 14987,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 1,
+          "label": "store@apple.com",
+          "lastDay": 20815,
+          "sublabel": "Apple",
+          "suspicious": false,
+          "unread": 42
+        },
+        {
+          "axis": "sender",
+          "bytes": 25749493,
+          "color": "#de7cb2",
+          "count": 66,
+          "displayLabel": "support@apple.com",
+          "drillable": false,
+          "firstDay": 15065,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 14,
+          "label": "support@apple.com",
+          "lastDay": 20803,
+          "sublabel": "Apple Support",
+          "suspicious": false,
+          "unread": 20
+        }
+      ]
+    }
+  },
+  "detail_domain_idn": {
+    "ok": {
+      "attachments": {
+        "archives": {
+          "bytes": 435387,
+          "count": 2
+        },
+        "images": {
+          "bytes": 767239,
+          "count": 4
+        },
+        "other": {
+          "bytes": 3355731,
+          "count": 10
+        },
+        "pdf": {
+          "bytes": 941639,
+          "count": 4
+        },
+        "scanned": 30,
+        "withAttachments": 20
+      },
+      "firstYear": 2011,
+      "lastYear": 2026,
+      "node": {
+        "axis": "domain",
+        "bytes": 18920019,
+        "color": "#b3e25a",
+        "count": 42,
+        "displayLabel": "bücher.de",
+        "drillable": true,
+        "firstDay": 15019,
+        "hostKind": "dns",
+        "impersonates": false,
+        "key": 13,
+        "label": "xn--bcher-kva.de",
+        "lastDay": 20815,
+        "sublabel": null,
+        "suspicious": false,
+        "unread": 9
+      },
+      "perYear": [
+        {
+          "bytes": 598520,
+          "count": 1,
+          "year": 2011
+        },
+        {
+          "bytes": 1115374,
+          "count": 4,
+          "year": 2012
+        },
+        {
+          "bytes": 169714,
+          "count": 1,
+          "year": 2013
+        },
+        {
+          "bytes": 351264,
+          "count": 1,
+          "year": 2014
+        },
+        {
+          "bytes": 2001619,
+          "count": 4,
+          "year": 2015
+        },
+        {
+          "bytes": 2244182,
+          "count": 5,
+          "year": 2016
+        },
+        {
+          "bytes": 2538736,
+          "count": 5,
+          "year": 2017
+        },
+        {
+          "bytes": 124450,
+          "count": 1,
+          "year": 2018
+        },
+        {
+          "bytes": 0,
+          "count": 0,
+          "year": 2019
+        },
+        {
+          "bytes": 1689485,
+          "count": 4,
+          "year": 2020
+        },
+        {
+          "bytes": 3801082,
+          "count": 7,
+          "year": 2021
+        },
+        {
+          "bytes": 0,
+          "count": 0,
+          "year": 2022
+        },
+        {
+          "bytes": 579516,
+          "count": 2,
+          "year": 2023
+        },
+        {
+          "bytes": 922982,
+          "count": 2,
+          "year": 2024
+        },
+        {
+          "bytes": 1729682,
+          "count": 3,
+          "year": 2025
+        },
+        {
+          "bytes": 1053413,
+          "count": 2,
+          "year": 2026
+        }
+      ],
+      "shareOfLevel": 0.016822683802137965,
+      "topSenders": [
+        {
+          "axis": "sender",
+          "bytes": 18920019,
+          "color": "#b3e25a",
+          "count": 42,
+          "displayLabel": "info@bücher.de",
+          "drillable": false,
+          "firstDay": 15019,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 18,
+          "label": "info@xn--bcher-kva.de",
+          "lastDay": 20815,
+          "sublabel": "Bücher Verlag",
+          "suspicious": false,
+          "unread": 9
+        }
+      ]
+    }
+  },
+  "detail_domain_suspicious": {
+    "ok": {
+      "attachments": {
+        "archives": {
+          "bytes": 1459018,
+          "count": 4
+        },
+        "images": {
+          "bytes": 1263955,
+          "count": 7
+        },
+        "other": {
+          "bytes": 883836,
+          "count": 3
+        },
+        "pdf": {
+          "bytes": 554501,
+          "count": 3
+        },
+        "scanned": 33,
+        "withAttachments": 16
+      },
+      "firstYear": 2011,
+      "lastYear": 2026,
+      "node": {
+        "axis": "domain",
+        "bytes": 24385720,
+        "color": "#888ff0",
+        "count": 46,
+        "displayLabel": "xn--pple-43d.com",
+        "drillable": true,
+        "firstDay": 15018,
+        "hostKind": "dns",
+        "impersonates": false,
+        "key": 14,
+        "label": "xn--pple-43d.com",
+        "lastDay": 20785,
+        "sublabel": null,
+        "suspicious": true,
+        "unread": 16
+      },
+      "perYear": [
+        {
+          "bytes": 2665885,
+          "count": 5,
+          "year": 2011
+        },
+        {
+          "bytes": 2679730,
+          "count": 5,
+          "year": 2012
+        },
+        {
+          "bytes": 941128,
+          "count": 2,
+          "year": 2013
+        },
+        {
+          "bytes": 990626,
+          "count": 2,
+          "year": 2014
+        },
+        {
+          "bytes": 705668,
+          "count": 2,
+          "year": 2015
+        },
+        {
+          "bytes": 1791855,
+          "count": 3,
+          "year": 2016
+        },
+        {
+          "bytes": 62805,
+          "count": 1,
+          "year": 2017
+        },
+        {
+          "bytes": 1128460,
+          "count": 2,
+          "year": 2018
+        },
+        {
+          "bytes": 1226251,
+          "count": 2,
+          "year": 2019
+        },
+        {
+          "bytes": 494235,
+          "count": 2,
+          "year": 2020
+        },
+        {
+          "bytes": 1951759,
+          "count": 3,
+          "year": 2021
+        },
+        {
+          "bytes": 813777,
+          "count": 1,
+          "year": 2022
+        },
+        {
+          "bytes": 2394503,
+          "count": 4,
+          "year": 2023
+        },
+        {
+          "bytes": 3074853,
+          "count": 5,
+          "year": 2024
+        },
+        {
+          "bytes": 0,
+          "count": 0,
+          "year": 2025
+        },
+        {
+          "bytes": 3464185,
+          "count": 7,
+          "year": 2026
+        }
+      ],
+      "shareOfLevel": 0.021682497086682198,
+      "topSenders": [
+        {
+          "axis": "sender",
+          "bytes": 24385720,
+          "color": "#888ff0",
+          "count": 46,
+          "displayLabel": "support@xn--pple-43d.com",
+          "drillable": false,
+          "firstDay": 15018,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 19,
+          "label": "support@xn--pple-43d.com",
+          "lastDay": 20785,
+          "sublabel": "Apple Support",
+          "suspicious": true,
+          "unread": 16
+        }
+      ]
+    }
+  },
+  "detail_label_hostile": {
+    "ok": {
+      "attachments": {
+        "archives": {
+          "bytes": 529164,
+          "count": 2
+        },
+        "images": {
+          "bytes": 1048566,
+          "count": 5
+        },
+        "other": {
+          "bytes": 648248,
+          "count": 2
+        },
+        "pdf": {
+          "bytes": 436624,
+          "count": 1
+        },
+        "scanned": 15,
+        "withAttachments": 9
+      },
+      "firstYear": 2011,
+      "lastYear": 2026,
+      "node": {
+        "axis": "label",
+        "bytes": 8751343,
+        "color": "#b3e25a",
+        "count": 21,
+        "displayLabel": "Pay��Pal",
+        "drillable": true,
+        "firstDay": 14987,
+        "hostKind": "none",
+        "impersonates": false,
+        "key": 1,
+        "label": "Pay��Pal",
+        "lastDay": 20662,
+        "sublabel": null,
+        "suspicious": false,
+        "unread": 4
+      },
+      "perYear": [
+        {
+          "bytes": 1406876,
+          "count": 3,
+          "year": 2011
+        },
+        {
+          "bytes": 0,
+          "count": 0,
+          "year": 2012
+        },
+        {
+          "bytes": 997274,
+          "count": 2,
+          "year": 2013
+        },
+        {
+          "bytes": 1382248,
+          "count": 2,
+          "year": 2014
+        },
+        {
+          "bytes": 1011701,
+          "count": 2,
+          "year": 2015
+        },
+        {
+          "bytes": 312357,
+          "count": 1,
+          "year": 2016
+        },
+        {
+          "bytes": 1641576,
+          "count": 4,
+          "year": 2017
+        },
+        {
+          "bytes": 227217,
+          "count": 1,
+          "year": 2018
+        },
+        {
+          "bytes": 0,
+          "count": 0,
+          "year": 2019
+        },
+        {
+          "bytes": 0,
+          "count": 0,
+          "year": 2020
+        },
+        {
+          "bytes": 514357,
+          "count": 2,
+          "year": 2021
+        },
+        {
+          "bytes": 38901,
+          "count": 1,
+          "year": 2022
+        },
+        {
+          "bytes": 269643,
+          "count": 1,
+          "year": 2023
+        },
+        {
+          "bytes": 0,
+          "count": 0,
+          "year": 2024
+        },
+        {
+          "bytes": 588655,
+          "count": 1,
+          "year": 2025
+        },
+        {
+          "bytes": 360538,
+          "count": 1,
+          "year": 2026
+        }
+      ],
+      "shareOfLevel": 0.007781232996280473,
+      "topSenders": [
+        {
+          "axis": "sender",
+          "bytes": 1584034,
+          "color": "#de7cb2",
+          "count": 4,
+          "displayLabel": "alice@gmail.com",
+          "drillable": false,
+          "firstDay": 16335,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 5,
+          "label": "alice@gmail.com",
+          "lastDay": 20662,
+          "sublabel": "Alice Martin",
+          "suspicious": false,
+          "unread": 0
+        },
+        {
+          "axis": "sender",
+          "bytes": 1406876,
+          "color": "#de7cb2",
+          "count": 3,
+          "displayLabel": "store@apple.com",
+          "drillable": false,
+          "firstDay": 14987,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 1,
+          "label": "store@apple.com",
+          "lastDay": 15208,
+          "sublabel": "Apple",
+          "suspicious": false,
+          "unread": 0
+        },
+        {
+          "axis": "sender",
+          "bytes": 1138749,
+          "color": "#e69750",
+          "count": 3,
+          "displayLabel": "no-reply@accounts.google.com",
+          "drillable": false,
+          "firstDay": 16123,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 13,
+          "label": "no-reply@accounts.google.com",
+          "lastDay": 18659,
+          "sublabel": "Google",
+          "suspicious": false,
+          "unread": 1
+        },
+        {
+          "axis": "sender",
+          "bytes": 885542,
+          "color": "#de7cb2",
+          "count": 2,
+          "displayLabel": "info@mailer.netflix.com",
+          "drillable": false,
+          "firstDay": 16474,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 12,
+          "label": "info@mailer.netflix.com",
+          "lastDay": 17060,
+          "sublabel": "Netflix",
+          "suspicious": false,
+          "unread": 0
+        },
+        {
+          "axis": "sender",
+          "bytes": 872846,
+          "color": "#7aa5f1",
+          "count": 1,
+          "displayLabel": "notifications@github.com",
+          "drillable": false,
+          "firstDay": 17227,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 8,
+          "label": "notifications@github.com",
+          "lastDay": 17227,
+          "sublabel": "GitHub Notifications",
+          "suspicious": false,
+          "unread": 1
+        }
+      ]
+    }
+  },
+  "detail_message": {
+    "ok": {
+      "attachments": {
+        "archives": {
+          "bytes": 0,
+          "count": 0
+        },
+        "images": {
+          "bytes": 0,
+          "count": 0
+        },
+        "other": {
+          "bytes": 260096,
+          "count": 1
+        },
+        "pdf": {
+          "bytes": 0,
+          "count": 0
+        },
+        "scanned": 1,
+        "withAttachments": 1
+      },
+      "firstYear": 2011,
+      "lastYear": 2011,
+      "node": {
+        "axis": "message",
+        "bytes": 702775,
+        "color": "#de7cb2",
+        "count": 1,
+        "displayLabel": "store@apple.com",
+        "drillable": false,
+        "firstDay": 15149,
+        "hostKind": "dns",
+        "impersonates": false,
+        "key": 0,
+        "label": "store@apple.com",
+        "lastDay": 15149,
+        "sublabel": "2011-06-24",
+        "suspicious": false,
+        "unread": 0
+      },
+      "perYear": [
+        {
+          "bytes": 702775,
+          "count": 1,
+          "year": 2011
+        }
+      ],
+      "shareOfLevel": 0.0043247005412178656,
+      "topSenders": []
+    }
+  },
+  "detail_sender_impersonating": {
+    "ok": {
+      "attachments": {
+        "archives": {
+          "bytes": 230993,
+          "count": 2
+        },
+        "images": {
+          "bytes": 694527,
+          "count": 3
+        },
+        "other": {
+          "bytes": 602538,
+          "count": 2
+        },
+        "pdf": {
+          "bytes": 299224,
+          "count": 1
+        },
+        "scanned": 10,
+        "withAttachments": 8
+      },
+      "firstYear": 2011,
+      "lastYear": 2023,
+      "node": {
+        "axis": "sender",
+        "bytes": 6710882,
+        "color": "#ecc04c",
+        "count": 20,
+        "displayLabel": "promo@evil.example",
+        "drillable": true,
+        "firstDay": 15267,
+        "hostKind": "dns",
+        "impersonates": true,
+        "key": 21,
+        "label": "promo@evil.example",
+        "lastDay": 19610,
+        "sublabel": "support@apple.com",
+        "suspicious": false,
+        "unread": 4
+      },
+      "perYear": [
+        {
+          "bytes": 702477,
+          "count": 2,
+          "year": 2011
+        },
+        {
+          "bytes": 0,
+          "count": 0,
+          "year": 2012
+        },
+        {
+          "bytes": 548965,
+          "count": 1,
+          "year": 2013
+        },
+        {
+          "bytes": 0,
+          "count": 0,
+          "year": 2014
+        },
+        {
+          "bytes": 1139638,
+          "count": 2,
+          "year": 2015
+        },
+        {
+          "bytes": 777692,
+          "count": 3,
+          "year": 2016
+        },
+        {
+          "bytes": 160738,
+          "count": 1,
+          "year": 2017
+        },
+        {
+          "bytes": 649064,
+          "count": 3,
+          "year": 2018
+        },
+        {
+          "bytes": 115793,
+          "count": 1,
+          "year": 2019
+        },
+        {
+          "bytes": 488688,
+          "count": 2,
+          "year": 2020
+        },
+        {
+          "bytes": 459579,
+          "count": 1,
+          "year": 2021
+        },
+        {
+          "bytes": 0,
+          "count": 0,
+          "year": 2022
+        },
+        {
+          "bytes": 1668248,
+          "count": 4,
+          "year": 2023
+        }
+      ],
+      "shareOfLevel": 0.0059669626082013575,
+      "topSenders": []
+    }
+  },
+  "detail_sender_no_name": {
+    "ok": {
+      "attachments": {
+        "archives": {
+          "bytes": 3407600,
+          "count": 10
+        },
+        "images": {
+          "bytes": 2108840,
+          "count": 7
+        },
+        "other": {
+          "bytes": 1856878,
+          "count": 6
+        },
+        "pdf": {
+          "bytes": 1013226,
+          "count": 4
+        },
+        "scanned": 34,
+        "withAttachments": 27
+      },
+      "firstYear": 2011,
+      "lastYear": 2026,
+      "node": {
+        "axis": "sender",
+        "bytes": 65679661,
+        "color": "#b3e25a",
+        "count": 63,
+        "displayLabel": "noreply@service.example.org",
+        "drillable": true,
+        "firstDay": 15214,
+        "hostKind": "dns",
+        "impersonates": false,
+        "key": 16,
+        "label": "noreply@service.example.org",
+        "lastDay": 20809,
+        "sublabel": null,
+        "suspicious": false,
+        "unread": 18
+      },
+      "perYear": [
+        {
+          "bytes": 737353,
+          "count": 2,
+          "year": 2011
+        },
+        {
+          "bytes": 2392530,
+          "count": 4,
+          "year": 2012
+        },
+        {
+          "bytes": 957426,
+          "count": 3,
+          "year": 2013
+        },
+        {
+          "bytes": 772938,
+          "count": 3,
+          "year": 2014
+        },
+        {
+          "bytes": 21268033,
+          "count": 3,
+          "year": 2015
+        },
+        {
+          "bytes": 1495088,
+          "count": 4,
+          "year": 2016
+        },
+        {
+          "bytes": 1280072,
+          "count": 2,
+          "year": 2017
+        },
+        {
+          "bytes": 1163765,
+          "count": 5,
+          "year": 2018
+        },
+        {
+          "bytes": 830686,
+          "count": 2,
+          "year": 2019
+        },
+        {
+          "bytes": 0,
+          "count": 0,
+          "year": 2020
+        },
+        {
+          "bytes": 1898808,
+          "count": 5,
+          "year": 2021
+        },
+        {
+          "bytes": 413443,
+          "count": 3,
+          "year": 2022
+        },
+        {
+          "bytes": 670256,
+          "count": 2,
+          "year": 2023
+        },
+        {
+          "bytes": 4277234,
+          "count": 8,
+          "year": 2024
+        },
+        {
+          "bytes": 23033414,
+          "count": 7,
+          "year": 2025
+        },
+        {
+          "bytes": 4488615,
+          "count": 10,
+          "year": 2026
+        }
+      ],
+      "shareOfLevel": 0.05839889321647154,
+      "topSenders": []
+    }
+  },
+  "detail_year": {
+    "ok": {
+      "attachments": {
+        "archives": {
+          "bytes": 2746160,
+          "count": 10
+        },
+        "images": {
+          "bytes": 3232091,
+          "count": 13
+        },
+        "other": {
+          "bytes": 3844495,
+          "count": 14
+        },
+        "pdf": {
+          "bytes": 2598326,
+          "count": 11
+        },
+        "scanned": 70,
+        "withAttachments": 46
+      },
+      "firstYear": 2019,
+      "lastYear": 2019,
+      "node": {
+        "axis": "year",
+        "bytes": 91655470,
+        "color": "#7aa5f1",
+        "count": 109,
+        "displayLabel": "2019",
+        "drillable": true,
+        "firstDay": 17904,
+        "hostKind": "none",
+        "impersonates": false,
+        "key": 2019,
+        "label": "2019",
+        "lastDay": 18261,
+        "sublabel": null,
+        "suspicious": false,
+        "unread": 29
+      },
+      "perYear": [
+        {
+          "bytes": 91655470,
+          "count": 109,
+          "year": 2019
+        }
+      ],
+      "shareOfLevel": 0.08149521364361961,
+      "topSenders": [
+        {
+          "axis": "sender",
+          "bytes": 23129198,
+          "color": "#75d0c0",
+          "count": 5,
+          "displayLabel": "iletisim@ısbank.com.tr",
+          "drillable": false,
+          "firstDay": 17952,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 20,
+          "label": "iletisim@xn--sbank-m4a.com.tr",
+          "lastDay": 18230,
+          "sublabel": "İş Bankası",
+          "suspicious": false,
+          "unread": 2
+        },
+        {
+          "axis": "sender",
+          "bytes": 22187644,
+          "color": "#de7cb2",
+          "count": 6,
+          "displayLabel": "bob.durand@gmail.com",
+          "drillable": false,
+          "firstDay": 17953,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 10,
+          "label": "bob.durand@gmail.com",
+          "lastDay": 18255,
+          "sublabel": "Bob Durand",
+          "suspicious": false,
+          "unread": 1
+        },
+        {
+          "axis": "sender",
+          "bytes": 5500964,
+          "color": "#7aa5f1",
+          "count": 11,
+          "displayLabel": "noreply@github.com",
+          "drillable": false,
+          "firstDay": 17918,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 2,
+          "label": "noreply@github.com",
+          "lastDay": 18261,
+          "sublabel": "GitHub",
+          "suspicious": false,
+          "unread": 4
+        },
+        {
+          "axis": "sender",
+          "bytes": 5320716,
+          "color": "#de7cb2",
+          "count": 13,
+          "displayLabel": "alice@gmail.com",
+          "drillable": false,
+          "firstDay": 17936,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 5,
+          "label": "alice@gmail.com",
+          "lastDay": 18248,
+          "sublabel": "Alice Martin",
+          "suspicious": false,
+          "unread": 3
+        },
+        {
+          "axis": "sender",
+          "bytes": 4723534,
+          "color": "#de7cb2",
+          "count": 9,
+          "displayLabel": "news@news.apple.com",
+          "drillable": false,
+          "firstDay": 17926,
+          "hostKind": "dns",
+          "impersonates": false,
+          "key": 4,
+          "label": "news@news.apple.com",
+          "lastDay": 18164,
+          "sublabel": "Apple News",
+          "suspicious": false,
+          "unread": 3
+        }
+      ]
+    }
+  }
+}

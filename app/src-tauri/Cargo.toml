@@ -1,0 +1,75 @@
+[package]
+name = "whosmailing-app"
+description = "WhosMailing desktop shell (Tauri 2): the read-only backend commands over the bridge Session and the account commands over the engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[build-dependencies]
+tauri-build = { workspace = true }
+
+[dependencies]
+whosmailing-bridge = { workspace = true, features = ["parallel"] }
+whosmailing-model = { workspace = true, features = ["parallel"] }
+whosmailing-store = { workspace = true }
+whosmailing-engine = { workspace = true }
+# `AppPassword` (the strict shape of an app password) and `Secret` (the typed password never lives in a plain `String`
+# past the command argument): spec 09 D7, I62, I63.
+whosmailing-auth = { workspace = true }
+whosmailing-net = { workspace = true }
+whosmailing-headers = { workspace = true }
+rfd = { workspace = true }
+# The folders of the Store version (spec 10 section 2.3); already in the graph through `store` and `auth`.
+directories = { workspace = true }
+tokio = { workspace = true, features = ["time", "sync"] }
+tauri = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "time"] }
+
+
+# The QA suites live in `tests/qa/` (the folder-size rule of `make docs`); each target keeps its name, so
+# `cargo test -p whosmailing-app --test qa_<name>` and `make qa-stepN` are unchanged. Cargo only auto-discovers
+# `tests/*.rs`, so every one of them is listed.
+[[test]]
+name = "qa_accounts"
+path = "tests/qa/qa_accounts.rs"
+
+[[test]]
+name = "qa_app_password"
+path = "tests/qa/qa_app_password.rs"
+
+[[test]]
+name = "qa_attachments"
+path = "tests/qa/qa_attachments.rs"
+
+[[test]]
+name = "qa_confirm"
+path = "tests/qa/qa_confirm.rs"
+
+[[test]]
+name = "qa_trash"
+path = "tests/qa/qa_trash.rs"
+
+[[test]]
+name = "qa_scan"
+path = "tests/qa/qa_scan.rs"
+
+[[test]]
+name = "qa_shell"
+path = "tests/qa/qa_shell.rs"
+
+[[test]]
+name = "qa_step8"
+path = "tests/qa/qa_step8.rs"
+
+[[test]]
+name = "qa_sync"
+path = "tests/qa/qa_sync.rs"
+
+[lints]
+workspace = true

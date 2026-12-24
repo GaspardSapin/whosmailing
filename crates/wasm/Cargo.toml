@@ -1,0 +1,18 @@
+[package]
+name = "whosmailing-wasm"
+description = "WhosMailing browser mode: wasm-bindgen exports (init, call, version) over the bridge Session"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+whosmailing-bridge = { workspace = true }
+wasm-bindgen = { workspace = true }
+
+[lints]
+workspace = true

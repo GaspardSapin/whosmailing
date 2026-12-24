@@ -1,0 +1,87 @@
+.block {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.crumbs {
+  overflow: hidden;
+}
+
+/* Shrink order: the root crumb first and hardest, then the middle crumbs (ellipsis); the current level (the
+   axis name) never shrinks and is never clipped. */
+.list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.root {
+  flex: 0 4 auto;
+  min-width: 18px;
+}
+
+.mid {
+  flex: 0 1 auto;
+  min-width: 44px;
+}
+
+.currentItem {
+  flex: 0 0 auto;
+}
+
+.parent,
+.crumbButton {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.crumbButton {
+  text-align: left;
+}
+
+.crumbButton:hover {
+  color: var(--text);
+}
+
+.sep {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.current {
+  flex: none;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.note {
+  font-family: var(--font-sans);
+}

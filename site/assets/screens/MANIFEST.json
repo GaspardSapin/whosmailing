@@ -1,0 +1,8 @@
+{
+  "source": "demo",
+  "screens": [
+    { "id": "treemap", "files": {} },
+    { "id": "addAccount", "files": {} },
+    { "id": "trashConfirm", "files": {} }
+  ]
+}

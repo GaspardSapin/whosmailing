@@ -1,0 +1,108 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/model",
+    "crates/headers",
+    "crates/store",
+    "crates/cli",
+    "crates/bridge",
+    "crates/wasm",
+    "crates/net",
+    "crates/auth",
+    "crates/imap",
+    "crates/engine",
+    "crates/fake-imap",
+    "app/src-tauri",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.99"
+license = "AGPL-3.0-only"
+
+[workspace.dependencies]
+whosmailing-model   = { path = "crates/model", default-features = false }
+whosmailing-headers = { path = "crates/headers" }
+whosmailing-store   = { path = "crates/store" }
+whosmailing-bridge  = { path = "crates/bridge" }
+# Step 3 (OAuth, IMAP, fake Gmail), spec 03-auth-imap.md section 12
+whosmailing-net        = { path = "crates/net" }
+whosmailing-auth       = { path = "crates/auth" }
+whosmailing-imap       = { path = "crates/imap" }
+whosmailing-engine     = { path = "crates/engine" }
+whosmailing-fake-imap  = { path = "crates/fake-imap" }
+# Step 7 amendment (spec 07 section 14, A13): the native confirmation window of the desktop shell only
+rfd          = { version = "=0.18.0", default-features = false, features = ["common-controls-v6", "gtk3"] }   # MIT
+rayon        = "1.12.0"                                            # MIT OR Apache-2.0
+serde        = { version = "1.0.230", features = ["derive"] }      # MIT OR Apache-2.0
+serde_json   = "1.0.157"                                         # MIT OR Apache-2.0
+hashbrown    = "0.17.2"                                            # MIT OR Apache-2.0 (pulls foldhash)
+thiserror    = "2.0.21"                                            # MIT OR Apache-2.0
+mail-parser  = { version = "1.0.3", features = ["full_encoding"] } # Apache-2.0 OR MIT (+ encoding_rs: (Apache-2.0 OR MIT) AND BSD-3-Clause)
+psl          = "2.1.269"                                           # MIT/Apache-2.0
+idna         = "1.1.0"                                             # MIT OR Apache-2.0 (UTS-46 host to ASCII; ICU4X data crates: Unicode-3.0)
+unicode-security = "0.1.3"                                         # MIT/Apache-2.0 (UTS-39 mixed-script and confusable checks)
+unicode-normalization = { version = "0.1.26", default-features = false } # MIT/Apache-2.0 (NFKC fold of display names; already in the tree via unicode-security)
+rusqlite     = { version = "0.43.0", features = ["bundled"] }      # MIT (SQLite: public domain)
+directories  = "6.0.0"                                             # MIT OR Apache-2.0
+clap         = { version = "4.6.10", features = ["derive"] }       # MIT OR Apache-2.0
+anyhow       = "1.0.105"                                           # MIT OR Apache-2.0 (cli only)
+memory-stats = "1.2.0"                                             # MIT OR Apache-2.0
+rpassword    = "=7.5.5"                                             # Apache-2.0 (the hidden password prompt of `whosmailing auth login --app-password-prompt`; whosmailing-cli only)
+windows-sys  = { version = "0.101.0", features = ["Win32_System_ProcessStatus", "Win32_System_Threading"] } # MIT OR Apache-2.0
+libc         = "0.2.191"                                           # MIT OR Apache-2.0 (used under cfg(unix) in crates/cli)
+criterion    = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] } # Apache-2.0 OR MIT
+proptest     = "1.12.0"                                            # MIT OR Apache-2.0 (dev)
+tempfile     = "3.27.0"                                            # MIT OR Apache-2.0 (normal dep of cli: bench temp dir; dev dep of store)
+# Step 2 (UI), spec 02-ui.md section 12.1
+tauri        = { version = "2.13.0", default-features = false, features = ["wry", "common-controls-v6", "x11", "dbus"] } # Apache-2.0 OR MIT (desktop shell, crate whosmailing-app only)
+tauri-build  = "2.8.0"                                             # Apache-2.0 OR MIT (build.rs of whosmailing-app: app manifest, ACL)
+wasm-bindgen = "=0.2.130"                                          # MIT OR Apache-2.0 (exact: must equal the wasm-bindgen CLI, `make wasm-pkg`)
+ts-rs        = "12.0.1"                                            # MIT (optional, bridge feature `ts`: TypeScript types, `make types`)
+# Step 3 (OAuth PKCE loopback, IMAP XOAUTH2 read-only, fake Gmail), spec 03-auth-imap.md section 12
+tokio        = { version = "1.54.1", default-features = false }                  # MIT (features per crate; already in the tree via Tauri)
+tokio-util   = { version = "0.7.20", default-features = false }                  # MIT (CancellationToken; already in the tree)
+async-imap   = { version = "0.12.0", default-features = false, features = ["runtime-tokio"] } # MIT OR Apache-2.0 (IMAP client, crate imap only)
+rustls       = { version = "0.23.48", default-features = false, features = ["aws_lc_rs", "std", "tls12"] } # Apache-2.0 OR ISC OR MIT (TLS, provider aws-lc-rs)
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws_lc_rs", "tls12"] } # MIT OR Apache-2.0
+webpki-roots = "1.0.12"                                                          # CDLA-Permissive-2.0 (Mozilla roots compiled in; the only root source)
+oauth2       = { version = "5.0.0", default-features = false }                   # MIT OR Apache-2.0 (PKCE, authorization URL, token calls; own HTTP adapter)
+reqwest      = { version = "0.13.5", default-features = false, features = ["rustls"] } # MIT OR Apache-2.0 (HTTP client of crate auth)
+open         = "5.4.5"                                                           # MIT (default browser)
+keyring      = { version = "3.6.3", default-features = false }                   # MIT OR Apache-2.0 (platform feature per target in crates/auth)
+zeroize      = "1.9.2"                                                           # Apache-2.0 OR MIT (Secret)
+url          = "2.5.9"                                                           # MIT OR Apache-2.0 (already in the tree)
+base64       = "0.23.1"                                                          # MIT OR Apache-2.0 (already in the tree; fake-imap, imap tests)
+sha2         = "0.11.3"                                                          # MIT OR Apache-2.0 (already in the tree; fake-imap PKCE check)
+rcgen        = { version = "0.14.10", default-features = false, features = ["aws_lc_rs", "pem"] } # MIT OR Apache-2.0 (fake-imap and net tests: run-time test CA)
+# memmap2 = "0.9.12" (MIT OR Apache-2.0) — added ONLY if the snapshot of spec 01 §5.3 is triggered.
+
+[workspace.lints.rust]
+unsafe_code = "deny"            # rss.rs allows it locally for the FFI calls
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"                # rayon/Tauri rely on unwinding
+strip = "symbols"
+
+[profile.bench]                 # inherits release
+debug = "line-tables-only"
+strip = "none"
+
+# Spec 08 D17: backtraces keep line numbers, the PDBs of the debug and test builds shrink. Measured on 2026-12-21 (full
+# `cargo test --workspace --exclude whosmailing-app --no-run`, fresh target dir): 15.3 GB with full debug info, 6.1 GB with this
+# setting, 60 % less. `strip`, LTO and `opt-level` are untouched.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3                   # fast bundled SQLite and psl in tests

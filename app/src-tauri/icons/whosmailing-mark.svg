@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- WhosMailing mark: an envelope whose body is a treemap (spec 08 P2, A7). Fills come from the palette of
+       crates/model/src/color.rs only; no gradient, text, image, filter or font; transparent background.
+       The tiles are separated by gaps of 24 units. Replace this file by any square SVG (or a 1024 px PNG) and
+       run the Tauri icon command on it (see README.md of this folder) to regenerate the set. -->
+  <rect x="48" y="144" width="520" height="736" rx="56" fill="#7aa5f1"/>
+  <rect x="592" y="144" width="384" height="360" rx="56" fill="#75d0c0"/>
+  <rect x="592" y="528" width="180" height="352" rx="56" fill="#a491f3"/>
+  <rect x="796" y="528" width="180" height="352" rx="56" fill="#e07b75"/>
+  <path d="M 96 144 L 928 144 L 544 496 Q 512 524 480 496 Z" fill="#ecc04c"/>
+</svg>

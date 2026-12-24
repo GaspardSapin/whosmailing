@@ -1,0 +1,1341 @@
+[
+  {
+    "name": "not_initialized_level",
+    "group": "session",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    },
+    "uninitialized": true
+  },
+  {
+    "name": "not_initialized_detail",
+    "group": "session",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "domain",
+          "message"
+        ],
+        "path": [],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": null
+      },
+      "node": {
+        "axis": "domain",
+        "key": 1
+      }
+    },
+    "uninitialized": true
+  },
+  {
+    "name": "init_contract",
+    "group": "session",
+    "op": "init",
+    "request": {
+      "source": "contract",
+      "demoCount": null,
+      "demoSeed": null
+    }
+  },
+  {
+    "name": "init_bad_count",
+    "group": "session",
+    "op": "init",
+    "request": {
+      "source": "demo",
+      "demoCount": 0,
+      "demoSeed": null
+    }
+  },
+  {
+    "name": "init_bad_seed",
+    "group": "session",
+    "op": "init",
+    "request": {
+      "source": "demo",
+      "demoCount": 10,
+      "demoSeed": "nope"
+    }
+  },
+  {
+    "name": "level_domain",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "level_domain_count",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "count",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "level_sender",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "sender",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "level_subdomain",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "subdomain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "level_year",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "year",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "level_label",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "label",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "level_message_leaf",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [
+        {
+          "axis": "domain",
+          "key": 1
+        }
+      ],
+      "search": null,
+      "limit": 20,
+      "sort": "surface",
+      "descending": true,
+      "generation": 0
+    }
+  },
+  {
+    "name": "drill_domain_sender",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "sender",
+        "message"
+      ],
+      "path": [
+        {
+          "axis": "domain",
+          "key": 1
+        }
+      ],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "drill_two_levels_leaf",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "sender",
+        "message"
+      ],
+      "path": [
+        {
+          "axis": "domain",
+          "key": 1
+        },
+        {
+          "axis": "sender",
+          "key": 1
+        }
+      ],
+      "search": null,
+      "limit": 15,
+      "sort": "surface",
+      "descending": true,
+      "generation": 0
+    }
+  },
+  {
+    "name": "drill_year_domain",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "year",
+        "domain",
+        "message"
+      ],
+      "path": [
+        {
+          "axis": "year",
+          "key": 2019
+        }
+      ],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "filter_sources_1",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [
+        1
+      ],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "filter_box_sent",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "sent",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "filter_received_unread",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "received",
+      "read": "unread",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "filter_read",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "read",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "search_domain",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": "apple",
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "search_no_hit",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": "zzzz-no-match",
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "sort_count_ascending",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "count",
+      "descending": false,
+      "generation": null
+    }
+  },
+  {
+    "name": "sort_last_date",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "lastDate",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "sort_label_ascending",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "sender",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "label",
+      "descending": false,
+      "generation": null
+    }
+  },
+  {
+    "name": "limit_1_others_present",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 1,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "limit_500_others_absent",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "sender",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 500,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "enrich_suspicious_and_idn",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "sender",
+        "message"
+      ],
+      "path": [],
+      "search": "xn--",
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "enrich_impersonation",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "sender",
+        "message"
+      ],
+      "path": [],
+      "search": "evil",
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "enrich_ipv6_and_ipv4",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "subdomain",
+        "message"
+      ],
+      "path": [],
+      "search": "[",
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "enrich_empty_label",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 3,
+      "sort": "label",
+      "descending": false,
+      "generation": null
+    }
+  },
+  {
+    "name": "enrich_hostile_label",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "label",
+        "message"
+      ],
+      "path": [],
+      "search": "pay",
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "detail_domain",
+    "group": "details",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "domain",
+          "sender",
+          "message"
+        ],
+        "path": [],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": null
+      },
+      "node": {
+        "axis": "domain",
+        "key": 1
+      }
+    }
+  },
+  {
+    "name": "detail_domain_idn",
+    "group": "details",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "domain",
+          "message"
+        ],
+        "path": [],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": null
+      },
+      "node": {
+        "axis": "domain",
+        "key": 13
+      }
+    }
+  },
+  {
+    "name": "detail_domain_suspicious",
+    "group": "details",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "domain",
+          "message"
+        ],
+        "path": [],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": null
+      },
+      "node": {
+        "axis": "domain",
+        "key": 14
+      }
+    }
+  },
+  {
+    "name": "detail_sender_impersonating",
+    "group": "details",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "sender",
+          "message"
+        ],
+        "path": [],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": null
+      },
+      "node": {
+        "axis": "sender",
+        "key": 21
+      }
+    }
+  },
+  {
+    "name": "detail_sender_no_name",
+    "group": "details",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "sender",
+          "message"
+        ],
+        "path": [],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": null
+      },
+      "node": {
+        "axis": "sender",
+        "key": 16
+      }
+    }
+  },
+  {
+    "name": "detail_year",
+    "group": "details",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "year",
+          "domain",
+          "message"
+        ],
+        "path": [],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": null
+      },
+      "node": {
+        "axis": "year",
+        "key": 2019
+      }
+    }
+  },
+  {
+    "name": "detail_label_hostile",
+    "group": "details",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "label",
+          "message"
+        ],
+        "path": [],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": null
+      },
+      "node": {
+        "axis": "label",
+        "key": 1
+      }
+    }
+  },
+  {
+    "name": "detail_message",
+    "group": "details",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "domain",
+          "message"
+        ],
+        "path": [
+          {
+            "axis": "domain",
+            "key": 1
+          }
+        ],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": 0
+      },
+      "node": {
+        "axis": "message",
+        "key": 0
+      }
+    }
+  },
+  {
+    "name": "error_empty_group_by",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "error_duplicate_axis",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "error_message_not_last",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "message",
+        "domain"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "error_path_too_deep",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain"
+      ],
+      "path": [
+        {
+          "axis": "domain",
+          "key": 1
+        }
+      ],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "error_path_axis_mismatch",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [
+        {
+          "axis": "sender",
+          "key": 1
+        }
+      ],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "error_unknown_key",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "sender",
+        "message"
+      ],
+      "path": [
+        {
+          "axis": "domain",
+          "key": 9999
+        }
+      ],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "error_missing_generation",
+    "group": "errors",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "domain",
+          "message"
+        ],
+        "path": [
+          {
+            "axis": "domain",
+            "key": 1
+          }
+        ],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": null
+      },
+      "node": {
+        "axis": "message",
+        "key": 0
+      }
+    }
+  },
+  {
+    "name": "error_stale_generation",
+    "group": "errors",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "domain",
+          "message"
+        ],
+        "path": [
+          {
+            "axis": "domain",
+            "key": 1
+          }
+        ],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": 7
+      },
+      "node": {
+        "axis": "message",
+        "key": 0
+      }
+    }
+  },
+  {
+    "name": "error_detail_unknown_node",
+    "group": "errors",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "domain",
+          "message"
+        ],
+        "path": [],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": null
+      },
+      "node": {
+        "axis": "domain",
+        "key": 9999
+      }
+    }
+  },
+  {
+    "name": "error_detail_axis_mismatch",
+    "group": "errors",
+    "op": "nodeDetail",
+    "request": {
+      "query": {
+        "surface": "size",
+        "box": "all",
+        "read": "all",
+        "sources": [],
+        "groupBy": [
+          "domain",
+          "message"
+        ],
+        "path": [],
+        "search": null,
+        "limit": 200,
+        "sort": "surface",
+        "descending": true,
+        "generation": null
+      },
+      "node": {
+        "axis": "sender",
+        "key": 1
+      }
+    }
+  },
+  {
+    "name": "bad_request_malformed_json",
+    "group": "errors",
+    "op": "queryLevel",
+    "raw": "{\"surface\": \"size\", "
+  },
+  {
+    "name": "bad_request_limit_string",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": "many",
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "bad_request_limit_negative",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": -1,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "bad_request_limit_fraction",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 1.5,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "bad_request_unknown_field",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null,
+      "extra": 1
+    }
+  },
+  {
+    "name": "bad_request_missing_field",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size"
+    }
+  },
+  {
+    "name": "bad_request_unknown_axis",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "planet",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "bad_request_unknown_op",
+    "group": "errors",
+    "op": "frobnicate",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "bad_request_detail_shape",
+    "group": "errors",
+    "op": "nodeDetail",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": null,
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "search_at_the_256_char_limit",
+    "group": "levels",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  },
+  {
+    "name": "bad_request_search_over_256_chars",
+    "group": "errors",
+    "op": "queryLevel",
+    "request": {
+      "surface": "size",
+      "box": "all",
+      "read": "all",
+      "sources": [],
+      "groupBy": [
+        "domain",
+        "message"
+      ],
+      "path": [],
+      "search": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "limit": 200,
+      "sort": "surface",
+      "descending": true,
+      "generation": null
+    }
+  }
+]

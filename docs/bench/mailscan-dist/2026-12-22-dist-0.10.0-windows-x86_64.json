@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-22",
+  "version": "0.10.0",
+  "os": "windows",
+  "arch": "x86_64",
+  "sizesBytes": {
+    "MailScan-0.10.0-windows-x86_64.zip": 13174549,
+    "MailScan_0.10.0_x64-setup.exe": 5947746,
+    "mailscan-0.10.0-source.tar.gz": 4632478,
+    "mailscan-app.exe": 19161088
+  },
+  "targets": {
+    "exeBytes": 14680064,
+    "artifactBytes": 12582912,
+    "versionMs": 100
+  },
+  "versionMs": 12.3,
+  "smoke": "passed"
+}

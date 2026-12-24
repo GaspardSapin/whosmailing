@@ -1,0 +1,37 @@
+[package]
+name = "whosmailing-fake-imap"
+description = "A fake Gmail for tests: IMAP over TLS with XOAUTH2, fake OAuth endpoints, command log (library and binary fake-gmail); no WhosMailing dependency"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "whosmailing_fake_imap"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fake-gmail"
+path = "src/bin/fake_gmail.rs"
+
+# No dependency on any other WhosMailing crate (spec 03 section 11): it is a dev-dependency of auth, imap, engine, cli
+# and the shell, so any such edge would be a cycle.
+[dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "net", "time", "io-util", "sync", "macros", "signal"] }
+tokio-rustls = { workspace = true }
+rustls = { workspace = true }
+rcgen = { workspace = true }
+base64 = { workspace = true }
+sha2 = { workspace = true }
+url = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+# The same IMAP client the production code uses, to prove the fake speaks real IMAP.
+async-imap = { workspace = true }
+
+[lints]
+workspace = true

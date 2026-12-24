@@ -1,0 +1,74 @@
+{
+  "count": 1000000,
+  "seed": 5566811206569902414,
+  "threads": 16,
+  "iterations": 20,
+  "gen_ms": 34.032,
+  "write_ms": 777.405,
+  "write_rows_per_s": 1286331.0,
+  "db_bytes": 44670976,
+  "reload_ms": 223.0,
+  "reload_runs": 3,
+  "reload_runs_ms": [
+    220.051,
+    223.184,
+    223.0
+  ],
+  "rss_loaded_mb": 59.72,
+  "peak_rss_loaded_mb": 93.33,
+  "peak_rss_write_mb": 78.12,
+  "queries": [
+    {
+      "name": "level/domain",
+      "p50_ms": 1.13,
+      "max_ms": 1.288
+    },
+    {
+      "name": "level/sender",
+      "p50_ms": 7.278,
+      "max_ms": 7.804
+    },
+    {
+      "name": "level/subdomain",
+      "p50_ms": 1.188,
+      "max_ms": 1.479
+    },
+    {
+      "name": "level/year",
+      "p50_ms": 1.033,
+      "max_ms": 1.18
+    },
+    {
+      "name": "level/label",
+      "p50_ms": 1.565,
+      "max_ms": 2.113
+    },
+    {
+      "name": "level/message_top_domain",
+      "p50_ms": 0.853,
+      "max_ms": 0.976
+    },
+    {
+      "name": "drill/domain_sender",
+      "p50_ms": 3.861,
+      "max_ms": 5.097
+    },
+    {
+      "name": "filter/unread_sent_domain",
+      "p50_ms": 0.438,
+      "max_ms": 0.602
+    },
+    {
+      "name": "search/sender_gmail",
+      "p50_ms": 5.701,
+      "max_ms": 6.219
+    }
+  ],
+  "detail_ms": 3.425,
+  "detail_p50_ms": 2.863,
+  "targets": {
+    "reload_lt_2s": true,
+    "query_lt_200ms": true,
+    "rss_lt_150mb": true
+  }
+}

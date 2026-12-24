@@ -1,0 +1,50 @@
+# `whosmailing-headers` integration tests
+
+Black-box tests written by QA **from the spec** (`docs/specs/01-core-model.md` §4 and §11), not from
+the implementation. They only use the public API of §4.
+
+| File | Contents |
+|---|---|
+| `tricky_cases.rs` | The 34-row QA table of §4, one named `#[test]` per row (same names as the table), then `x01_*`…`x38_*` adversarial cases derived from the §4 normalization rules (spoofed display names, 256-char name truncation on multi-byte chars, 320-byte address limit boundaries, case-insensitive name drop, legacy charsets, salvage paths, group flattening order). |
+| `domain_cases.rs` | `registrable_domain`: the §4 list, deep subdomains, multi-label suffixes (`co.uk`, `gouv.fr`, `co.jp`), PSL private section (`github.io`, `blogspot.com`), wildcard/exception rules (`*.ck`, `!www.ck`), IDN/punycode (pure `registrable_domain`: no IDNA conversion), IP literals, trailing dots, uppercase, degenerate and 1 MiB hosts. Every result is checked to be a **subslice** of the input. |
+| `block_cases.rs` | `split_header_block`: names in any case, first occurrence wins, missing fields, CRLF / LF / mixed endings, folding (space/tab, multi-line, LF-only, at EOF), look-alike names (`Reply-To`, `From-Extra`, `Delivery-Date`...), empty values; plus `parse_date` (offsets, zone names, comments, folding, pre-1970, post-2038, 2-digit years, out-of-range fields). |
+| `no_panic.rs` | `proptest`: arbitrary bytes (≤ 4 KiB) into every public function; near-valid generated field values and header blocks (encoded words with bad charsets/base64/truncation, unbalanced quotes and brackets, folding); output invariants that hold for any input. Deterministic pathological inputs: 100k-deep nesting, 1 MiB tokens, quadratic-salvage traps, 50k-line blocks. |
+| `sanitize_cases.rs` | Sanitization policy (SECURITY.md G2/G3): addresses whose local part or host holds a C0 control (ESC, BEL, NUL), DEL, a C1 control, a bidi control or a zero-width char are dropped in both the `mail-parser` and salvage paths (`s01`..`s11`); bidi / zero-width chars are removed from display names, including RFC 2047 and quoted-encoded names, before truncation and the name-equals-address check (`s12`..`s19`); non-listed Unicode and clean inputs are unchanged (`s20`, `s21`); the widened G16 set (U+2028/2029, U+2061..2064, U+206A..206F, U+034F, fillers, tag characters, variation selectors, Unicode spaces) is rejected in local parts and hosts, removed from names (variation selectors kept), and exposed through `is_invisible_or_control` (`s24`..`s29`); invariant sweeps assert that no returned `name` / `local` / `domain` / `addr()` / `registrable()` contains a control, bidi or zero-width char (`s09`, `s22`, `s23`); G21: every General_Category=Cf character (U+0600..U+0605, U+06DD, U+070F, U+0890/U+0891, U+08E2, U+110BD/U+110CD, U+13430..U+1343F, ...) is rejected in local parts and hosts (including `a@x\u{0600}.com`) and removed from names (`s30`..`s34`); `f4_*`: `MAX_HEADER_BYTES` / `MAX_ADDRESSES` caps, UTF-8-safe truncation, capped `split_header_block` values (F4). Written against the policy, not the implementation; deterministic, no proptest. |
+| `idna_cases.rs` | G3: `canonical_host` (Unicode, uppercase, Punycode and decomposed spellings share one key; non-transitional ß and ς; full-width and ideographic-dot mapping; invalid and CONTEXTJ-joiner Punycode rejected; hostile input does not panic), `display_host` round trips, `is_suspicious_host` (Cyrillic `аpple.com` in both spellings, Greek, TLD, whole-script look-alikes; legitimate IDN hosts clean), `name_impersonates_address` and the `Address` helpers. `n01`..`n06` (round 4): non-LDH ASCII hosts rejected on both paths (N3), LDH + underscore kept, clean `domain` / `display_domain()`, bracketed hosts must be IP literals (BUG-2), Latin ligature labels not suspicious while Cyrillic / Greek ones are (BUG-4), compatibility `@` / `.` in names flagged (N2). R4-1 (Latin single-letter look-alikes `gıthub.com`, `ƒ`, `þ`, `ɣ`, `ʋ`, `ʒ`, `ɍ`...) is covered in the `spoof.rs` unit test `latin_ligature_and_accent_labels_are_not_flagged`, and bare IPv6 literals in lists in the `address.rs` unit tests. The `stored_*` tests assert that `Address.domain` / `registrable()` hold the ASCII canonical form, that invalid IDNA drops the address and that IDN TLDs use the Punycode public suffix. |
+| `ipv6_oracle.rs` | Differential oracle for bare IPv6 address literals (R6-1, QA6 R6-1..R6-4, round 9 contract): for every input, `parse_address_list` and `first_address` equal the result of the same input with each IPv6 literal replaced by an IPv4 stand-in (one for every valid body, one for every invalid one, same lengths as the crate's fixed sentinels), with the host of the valid stand-in mapped to `[ipv6]` (`IPV6_LITERAL_HOST`), the addresses of the invalid stand-in dropped (as `canonical_host` does), and the stand-in text inside a name or a local part shown as the sentinel text. The literal finder in the test is an independent, naive restatement of the rule. Deterministic seeds: `o01` the IPv6 strings of the other test files and of `address.rs`, `o02` every sequence of up to 3 tokens of a 22-token vocabulary, `o03` 3 x 15,000 random sequences of up to 14 tokens of a 55-token vocabulary (local parts incl. quoted and escaped, IPv6 and IPv4 literals incl. invalid and unterminated ones, whitespace, comments, words, encoded words, `<...>` routes, `,` `;` groups), `o04` 700 literals, `o05` text that spells an IPv4 literal (incl. the sentinels' neighbours) is left alone and only relabels its own address, `o06`..`o08` text that spells sentinel-like text only after DECODING (RFC 2047 words in Q and B, whole or in halves; quoted-pairs; folds) mixed with literals and list structure (exhaustive up to 3 of 20 tokens, 3 x 15,000 random sequences, direct cases). Known exception, documented in the file: two literals that differ only in letter case, when one is the display name of the other (the name is dropped ignoring case). |
+| `linear_cases.rs` | R5-1, R6-1 and the escaped-quote edge case of the bare-IPv6 literal pass. `l01`..`l06`: adversarial 64 KiB values (`[IPv6:` + `[` flood, a legit address first, `a@[IPv6:` repeated without `]`, bad trailers, mixed floods, many rewrites) parsed through `parse_address_list` and `first_address`; each must scale by less than 40x from 4 KiB to 64 KiB (best of 11 samples after a warm-up, each small-size sample averaging 16 back-to-back parses, a reading over a limit re-measured up to 5 times, repeated units cut at whole units, small time floored at 50 µs) and finish under 50 ms in release / 500 ms in debug. `l07` R6-1 `@[IPv6:"](" ` units and eight variants (quote inside the literal, escaped quote, `((`, comma first, a route after the literal, quoted local part), `l08` valid literals next to hostile bytes (adjacent literals, literals in quotes, comments and routes, one long hex body without `]`, `[IPv6:ff[` units that fail at each `[`, IPv4 literals that look like placeholders), `l09` (R7-1..R7-3) decoded `[0.0.0.0]` names next to a literal, N decoded placeholders next to a half-size literal, every low pair spelled by an encoded word, one long name mixing literals and decoded placeholders. `e01`..`e03`: `"a\"b"@[IPv6:::1], e@x.com` keeps both addresses, escaped-quote variants, plain quoted local parts unchanged. Run in both profiles (`--release --test linear_cases`). Round 9: `l09` and the `e01`..`e03` expectations use the fixed host `[ipv6]`; every shape and cap is unchanged. |
+
+### `qa/` (one integration-test binary)
+
+The adversarial QA suites live in [`qa/`](qa/README.md), grouped into ONE test binary
+(`qa/main.rs` declares one module per former file: `qa_regress`, `qa_idna`, `qa_round4` ..
+`qa_round9`). A module keeps the stem of its old file name, so `qa_round9::` selects what
+`--test qa_round9` used to run. Per-module contents, round history and the run commands are in
+[`qa/README.md`](qa/README.md). They were merged to keep this folder under the volume limit of
+`scripts/check_project_docs.py` and to link one binary instead of eight.
+
+Conventions:
+
+- Comments of `qa/qa_round5.rs` to `qa/qa_round8.rs`, `ipv6_oracle.rs` and `linear_cases.rs` that name internals of earlier designs (`bracket_bare_ipv6`, `angle_follows`, the placeholder restore, the twin parse, the free `(A, B)` pair) are written in the past tense ("formerly ..."); those functions no longer exist in `src/`. The assertions follow the current contract (spec 01 §4, round 9 design, round 10 rules): every bare IPv6 literal host is `[ipv6]`, nothing is written back from text. A few test names keep the old vocabulary (`qa_round8::e01`, `qa_round7::r12`) because test names are not renamed.
+- Values returned by `split_header_block` are compared after trimming ASCII whitespace: the spec does
+  not say whether the leading space and trailing line break belong to the value.
+- Row 33 (`huge_header_64k`) enforces the spec's 50 ms bound in release builds; in debug builds the
+  crate itself is compiled at opt-level 0, so the bound is 500 ms there. Run both profiles.
+- Tests marked "beyond spec" in their doc comment encode a reasonable expectation the spec does not
+  state explicitly (e.g. bare IPv4 host, uppercase input to `registrable_domain`). A failure there is
+  a spec question as much as an implementation bug.
+- Proptest failures are persisted to `tests/proptest-regressions/no_panic.txt` (commit it). The
+  counterexample found during QA-1 (an address over 320 bytes) is also pinned as the deterministic
+  test `regression_address_cap_from_proptest`.
+- `PROPTEST_CASES` overrides the per-block case count (defaults: 2048 and 4096).
+
+## Run
+
+```sh
+cargo test -p whosmailing-headers --tests
+cargo test -p whosmailing-headers --tests --release
+cargo test -p whosmailing-headers --test tricky_cases
+cargo test -p whosmailing-headers --test qa                  # all QA modules (qa/)
+cargo test -p whosmailing-headers --test qa qa_round9::      # one module
+PROPTEST_CASES=50000 cargo test -p whosmailing-headers --test no_panic --release
+```

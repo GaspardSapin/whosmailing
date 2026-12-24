@@ -1,0 +1,292 @@
+{
+  "authMethods": {
+    "appPassword": {
+      "maxMs": 1731,
+      "medianMs": 1695,
+      "minMs": 1655,
+      "peakRssBytes": 86614016,
+      "runs": [
+        {
+          "authenticate": {
+            "PLAIN": 7
+          },
+          "bytesDownloaded": 367948500,
+          "connectionsOpened": 7,
+          "durationMs": 1655,
+          "peakRssBytes": 86233088,
+          "wallMs": 1675,
+          "workerAuthBurst": 1,
+          "workerAuthMaxOverlap": 1,
+          "workers": 6
+        },
+        {
+          "authenticate": {
+            "PLAIN": 7
+          },
+          "bytesDownloaded": 367948500,
+          "connectionsOpened": 7,
+          "durationMs": 1695,
+          "peakRssBytes": 85430272,
+          "wallMs": 1712,
+          "workerAuthBurst": 3,
+          "workerAuthMaxOverlap": 3,
+          "workers": 6
+        },
+        {
+          "authenticate": {
+            "PLAIN": 7
+          },
+          "bytesDownloaded": 367948500,
+          "connectionsOpened": 7,
+          "durationMs": 1731,
+          "peakRssBytes": 86614016,
+          "wallMs": 1749,
+          "workerAuthBurst": 2,
+          "workerAuthMaxOverlap": 4,
+          "workers": 6
+        },
+        {
+          "authenticate": {
+            "PLAIN": 7
+          },
+          "bytesDownloaded": 367948500,
+          "connectionsOpened": 7,
+          "durationMs": 1661,
+          "peakRssBytes": 85520384,
+          "wallMs": 1678,
+          "workerAuthBurst": 2,
+          "workerAuthMaxOverlap": 4,
+          "workers": 6
+        },
+        {
+          "authenticate": {
+            "PLAIN": 7
+          },
+          "bytesDownloaded": 367948500,
+          "connectionsOpened": 7,
+          "durationMs": 1715,
+          "peakRssBytes": 86208512,
+          "wallMs": 1732,
+          "workerAuthBurst": 1,
+          "workerAuthMaxOverlap": 2,
+          "workers": 6
+        }
+      ]
+    },
+    "appPasswordVsOauthPct": 0.5,
+    "connections": 6,
+    "how": "from the fake's command log of each run (connection, verb, SASL mechanism; never the SASL data): a worker is a connection that fetched; its authentication spans its AUTHENTICATE to its next command; the overlap is the most worker authentications in progress at once (a gate that serializes allows at most 2: the next AUTHENTICATE and the previous connection's next command both follow the same OK); one app-password run above 2 proves a concurrent start (workerStart: concurrent); OAuth workers are never gated and give the reference",
+    "oauth": {
+      "maxMs": 1703,
+      "medianMs": 1687,
+      "minMs": 1658,
+      "peakRssBytes": 87248896,
+      "runs": [
+        {
+          "authenticate": {
+            "XOAUTH2": 7
+          },
+          "bytesDownloaded": 367948500,
+          "connectionsOpened": 7,
+          "durationMs": 1658,
+          "peakRssBytes": 86548480,
+          "wallMs": 1676,
+          "workerAuthBurst": 3,
+          "workerAuthMaxOverlap": 3,
+          "workers": 6
+        },
+        {
+          "authenticate": {
+            "XOAUTH2": 7
+          },
+          "bytesDownloaded": 367948500,
+          "connectionsOpened": 7,
+          "durationMs": 1703,
+          "peakRssBytes": 86462464,
+          "wallMs": 1721,
+          "workerAuthBurst": 2,
+          "workerAuthMaxOverlap": 4,
+          "workers": 6
+        },
+        {
+          "authenticate": {
+            "XOAUTH2": 7
+          },
+          "bytesDownloaded": 367948500,
+          "connectionsOpened": 7,
+          "durationMs": 1693,
+          "peakRssBytes": 86728704,
+          "wallMs": 1712,
+          "workerAuthBurst": 2,
+          "workerAuthMaxOverlap": 4,
+          "workers": 6
+        },
+        {
+          "authenticate": {
+            "XOAUTH2": 7
+          },
+          "bytesDownloaded": 367948500,
+          "connectionsOpened": 7,
+          "durationMs": 1672,
+          "peakRssBytes": 87248896,
+          "wallMs": 1690,
+          "workerAuthBurst": 3,
+          "workerAuthMaxOverlap": 3,
+          "workers": 6
+        },
+        {
+          "authenticate": {
+            "XOAUTH2": 7
+          },
+          "bytesDownloaded": 367948500,
+          "connectionsOpened": 7,
+          "durationMs": 1687,
+          "peakRssBytes": 86237184,
+          "wallMs": 1706,
+          "workerAuthBurst": 2,
+          "workerAuthMaxOverlap": 4,
+          "workers": 6
+        }
+      ]
+    },
+    "order": "alternated, and the first of each pair alternates",
+    "pairs": 5,
+    "spec": "docs/specs/09-app-password.md I77 and section 14",
+    "targetPct": 15.0,
+    "workerAuthMaxOverlapMax": {
+      "appPassword": 4,
+      "oauth": 4
+    },
+    "workerAuthMaxOverlapMedian": {
+      "appPassword": 3,
+      "oauth": 4
+    },
+    "workerStart": "concurrent"
+  },
+  "bench": "scan",
+  "command": "make bench-scan",
+  "connections": 8,
+  "date": "2026-12-22",
+  "durationMs": 1672,
+  "durationMsMax": 1687,
+  "durationMsMin": 1658,
+  "fake": "separate process, GenMode::Fast, loopback TLS, ByeTooMany over 15",
+  "machine": {
+    "arch": "x86_64",
+    "logicalCpus": 16,
+    "os": "windows",
+    "processor": "a Windows 11 x86-64 PC, 8 cores / 16 threads"
+  },
+  "mbPerSec": 220.07,
+  "messages": 1000000,
+  "missedGates": [],
+  "msgsPerSec": 598086.0,
+  "p10": {
+    "quietMs": 2264.0,
+    "quietRunsMs": [
+      2293.0,
+      2264.0,
+      2263.0
+    ],
+    "runs": 3,
+    "slowdownPct": 2.4,
+    "withQueriesMs": 2319.0,
+    "withQueriesRunsMs": [
+      2289.0,
+      2319.0,
+      2321.0
+    ]
+  },
+  "p11": {
+    "cancelledAtMessages": 518906,
+    "chunksFetchedTwice": 0.6,
+    "connections": 8,
+    "firstChunkAfterStartMs": 15.0,
+    "resumeStartSequenceMs": 304.0
+  },
+  "p6": [
+    {
+      "bytesDownloaded": 367942275,
+      "connections": 1,
+      "durationMs": 2968,
+      "mbPerSec": 123.97,
+      "msgsPerSec": 336927.0,
+      "peakRssBytes": 82468864,
+      "wallMs": 2987
+    },
+    {
+      "bytesDownloaded": 367946010,
+      "connections": 4,
+      "durationMs": 1599,
+      "mbPerSec": 230.11,
+      "msgsPerSec": 625391.0,
+      "peakRssBytes": 82624512,
+      "wallMs": 1617
+    }
+  ],
+  "p8": {
+    "firstChunkAfterStartMs": 11.0,
+    "startSequenceMs": 28.0
+  },
+  "p9": {
+    "loop2Hz": {
+      "maxMs": 1.0,
+      "p50Ms": 0.6,
+      "p95Ms": 1.0,
+      "queries": 15
+    },
+    "shapes": "domain level limit 200; search \"mail\"; unread only (in turn)",
+    "stressEvery10ms": {
+      "maxMs": 28.2,
+      "p50Ms": 0.5,
+      "p95Ms": 1.1,
+      "queries": 216,
+      "scanMs": 2392.0
+    }
+  },
+  "peakRssBytes": 90341376,
+  "queryP95Ms": 1.1,
+  "runs": [
+    {
+      "bytesDownloaded": 367950990,
+      "connections": 8,
+      "durationMs": 1687,
+      "mbPerSec": 218.11,
+      "msgsPerSec": 592768.0,
+      "peakRssBytes": 89157632,
+      "wallMs": 1704
+    },
+    {
+      "bytesDownloaded": 367950990,
+      "connections": 8,
+      "durationMs": 1672,
+      "mbPerSec": 220.07,
+      "msgsPerSec": 598086.0,
+      "peakRssBytes": 90341376,
+      "wallMs": 1689
+    },
+    {
+      "bytesDownloaded": 367950990,
+      "connections": 8,
+      "durationMs": 1658,
+      "mbPerSec": 221.92,
+      "msgsPerSec": 603136.0,
+      "peakRssBytes": 89321472,
+      "wallMs": 1678
+    }
+  ],
+  "spec": "docs/specs/04-scan.md section 13",
+  "targets": {
+    "i77_app_password_within_15pct": true,
+    "i77_workers_not_serialized": true,
+    "p10_le_10pct": true,
+    "p11_le_1_5s": true,
+    "p11_refetch_le_connections": true,
+    "p5_gate_le_60s": true,
+    "p5_le_30s": true,
+    "p7_lt_150mb": true,
+    "p8_first_chunk_le_2s": true,
+    "p9_gate_le_400ms": true,
+    "p9_p95_le_200ms": true
+  }
+}

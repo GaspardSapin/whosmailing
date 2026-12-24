@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-backend-query-level"
+description = "Enables the backend_query_level command without any pre-configured scope."
+commands.allow = ["backend_query_level"]
+
+[[permission]]
+identifier = "deny-backend-query-level"
+description = "Denies the backend_query_level command without any pre-configured scope."
+commands.deny = ["backend_query_level"]

@@ -1,0 +1,93 @@
+{
+  "count": 1000000,
+  "limit": 200,
+  "iterations": 20,
+  "runtime": "node v24.19.0",
+  "engine_version": "0.1.0",
+  "machine": "a Windows 11 x86-64 PC, 8 cores / 16 threads",
+  "wasm_bytes": 2088158,
+  "wasm_memory_mb": 63.373,
+  "init_ms": 242.34,
+  "init_runs_ms": [
+    462.437,
+    199.305,
+    242.34
+  ],
+  "queries": [
+    {
+      "name": "level/domain",
+      "p50_ms": 5.511,
+      "max_ms": 8.656,
+      "parse_p50_ms": 0.176,
+      "json_bytes": 52234
+    },
+    {
+      "name": "level/sender",
+      "p50_ms": 10.382,
+      "max_ms": 15.374,
+      "parse_p50_ms": 0.203,
+      "json_bytes": 58545
+    },
+    {
+      "name": "level/subdomain",
+      "p50_ms": 5.821,
+      "max_ms": 8.154,
+      "parse_p50_ms": 0.19,
+      "json_bytes": 54974
+    },
+    {
+      "name": "level/year",
+      "p50_ms": 8.933,
+      "max_ms": 12.348,
+      "parse_p50_ms": 0.051,
+      "json_bytes": 4243
+    },
+    {
+      "name": "level/label",
+      "p50_ms": 11.807,
+      "max_ms": 16.129,
+      "parse_p50_ms": 0.04,
+      "json_bytes": 3772
+    },
+    {
+      "name": "level/message_top_domain",
+      "p50_ms": 9.319,
+      "max_ms": 13.002,
+      "parse_p50_ms": 0.18,
+      "json_bytes": 59203
+    },
+    {
+      "name": "drill/domain_sender",
+      "p50_ms": 4.595,
+      "max_ms": 6.898,
+      "parse_p50_ms": 0.149,
+      "json_bytes": 59507
+    },
+    {
+      "name": "filter/unread_sent_domain",
+      "p50_ms": 1.85,
+      "max_ms": 3.075,
+      "parse_p50_ms": 0.015,
+      "json_bytes": 162
+    },
+    {
+      "name": "search/sender_gmail",
+      "p50_ms": 11.226,
+      "max_ms": 17.218,
+      "parse_p50_ms": 0.173,
+      "json_bytes": 59507
+    },
+    {
+      "name": "detail/top_domain",
+      "p50_ms": 12.744,
+      "max_ms": 17.191,
+      "parse_p50_ms": 0.04,
+      "json_bytes": 2814
+    }
+  ],
+  "targets": {
+    "query_lt_120ms": true,
+    "level_json_lt_80kb": true,
+    "wasm_lt_4mb": true
+  }
+}

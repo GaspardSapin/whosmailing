@@ -1,0 +1,216 @@
+{
+  "bench": "sync",
+  "command": "make bench-sync",
+  "connections": 8,
+  "date": "2026-12-13",
+  "fake": "separate process per scenario, GenMode::Fast, loopback TLS, mutation plan applied at start",
+  "machine": {
+    "arch": "x86_64",
+    "logicalCpus": 16,
+    "os": "windows",
+    "processor": "a Windows 11 x86-64 PC, 8 cores / 16 threads"
+  },
+  "messages": 1000000,
+  "missedGates": [],
+  "model": "loaded from the database at every run (a second CLI process)",
+  "runs": 3,
+  "s7": {
+    "gateBytes": 150000000,
+    "ok": true,
+    "peakRssBytes": 107925504
+  },
+  "scenarios": {
+    "allThree": {
+      "bytesDownloaded": 12012480,
+      "gateBytes": null,
+      "gateMs": null,
+      "measure": "S5",
+      "medianMs": 1767,
+      "peakRssBytes": 85954560,
+      "plan": "seed=7,flag_bp=100,delete_bp=100,append=10000",
+      "runsMs": [
+        1748,
+        1843,
+        1767
+      ],
+      "sync": {
+        "changesSkipped": 0,
+        "complete": true,
+        "modseqReset": false,
+        "newMessages": 10000,
+        "recovered": 0,
+        "removed": 10000,
+        "stage": "deletions",
+        "upToDate": false,
+        "updated": 10000
+      },
+      "targetMs": 9000,
+      "wallMs": [
+        1774,
+        1869,
+        1793
+      ],
+      "withinTarget": true
+    },
+    "deletes1pct": {
+      "bytesDownloaded": 7191861,
+      "gateBytes": 12000000,
+      "gateMs": 15000,
+      "measure": "S4",
+      "medianMs": 1296,
+      "peakRssBytes": 79831040,
+      "plan": "seed=7,delete_bp=100",
+      "runsMs": [
+        1320,
+        1296,
+        1277
+      ],
+      "sync": {
+        "changesSkipped": 0,
+        "complete": true,
+        "modseqReset": false,
+        "newMessages": 0,
+        "recovered": 0,
+        "removed": 10000,
+        "stage": "deletions",
+        "upToDate": false,
+        "updated": 0
+      },
+      "targetMs": 6000,
+      "wallMs": [
+        1348,
+        1319,
+        1302
+      ],
+      "withinTarget": true
+    },
+    "everyMessageChanged": {
+      "bytesDownloaded": 103145727,
+      "gateBytes": null,
+      "gateMs": null,
+      "measure": "S6",
+      "medianMs": 3627,
+      "peakRssBytes": 107925504,
+      "plan": "seed=7,flag_bp=10000",
+      "runsMs": [
+        3562,
+        3646,
+        3627
+      ],
+      "sync": {
+        "changesSkipped": 0,
+        "complete": true,
+        "modseqReset": false,
+        "newMessages": 0,
+        "recovered": 0,
+        "removed": 0,
+        "stage": "changes",
+        "upToDate": false,
+        "updated": 1000000
+      },
+      "targetMs": 12000,
+      "wallMs": [
+        3590,
+        3671,
+        3651
+      ],
+      "withinTarget": true
+    },
+    "flags1pct": {
+      "bytesDownloaded": 1036636,
+      "gateBytes": 3000000,
+      "gateMs": 10000,
+      "measure": "S2",
+      "medianMs": 1319,
+      "peakRssBytes": 77205504,
+      "plan": "seed=7,flag_bp=100",
+      "runsMs": [
+        1331,
+        1319,
+        1284
+      ],
+      "sync": {
+        "changesSkipped": 0,
+        "complete": true,
+        "modseqReset": false,
+        "newMessages": 0,
+        "recovered": 0,
+        "removed": 0,
+        "stage": "changes",
+        "upToDate": false,
+        "updated": 10000
+      },
+      "targetMs": 4000,
+      "wallMs": [
+        1356,
+        1344,
+        1308
+      ],
+      "withinTarget": true
+    },
+    "new10k": {
+      "bytesDownloaded": 3720108,
+      "gateBytes": 6000000,
+      "gateMs": 8000,
+      "measure": "S3",
+      "medianMs": 1130,
+      "peakRssBytes": 81502208,
+      "plan": "append=10000",
+      "runsMs": [
+        1101,
+        1137,
+        1130
+      ],
+      "sync": {
+        "changesSkipped": 0,
+        "complete": true,
+        "modseqReset": false,
+        "newMessages": 10000,
+        "recovered": 0,
+        "removed": 0,
+        "stage": "changes",
+        "upToDate": false,
+        "updated": 0
+      },
+      "targetMs": 3000,
+      "wallMs": [
+        1129,
+        1160,
+        1154
+      ],
+      "withinTarget": true
+    },
+    "noChange": {
+      "bytesDownloaded": 1663,
+      "gateBytes": 16384,
+      "gateMs": 4000,
+      "measure": "S1",
+      "medianMs": 1078,
+      "peakRssBytes": 74981376,
+      "plan": null,
+      "runsMs": [
+        1045,
+        1078,
+        1082
+      ],
+      "sync": {
+        "changesSkipped": 0,
+        "complete": true,
+        "modseqReset": false,
+        "newMessages": 0,
+        "recovered": 0,
+        "removed": 0,
+        "stage": "changes",
+        "upToDate": true,
+        "updated": 0
+      },
+      "targetMs": 2000,
+      "wallMs": [
+        1073,
+        1101,
+        1105
+      ],
+      "withinTarget": true
+    }
+  }
+}

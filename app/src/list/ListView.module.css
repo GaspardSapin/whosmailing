@@ -1,0 +1,200 @@
+/* The list measures itself: the side panels, not the window, decide how much room it has. */
+.root {
+  container: list / inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  outline-offset: -2px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--bg-main);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.headCell {
+  display: flex;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.headCell.num {
+  justify-content: flex-end;
+}
+
+.headLabel {
+  padding: 0 6px;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px 6px;
+  border-radius: var(--radius-segment);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sortButton:hover,
+.sorted {
+  color: var(--text);
+}
+
+.body {
+  position: relative;
+  width: 100%;
+}
+
+.row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 13px;
+  cursor: default;
+}
+
+.row:hover {
+  background: var(--bg-panel);
+}
+
+.selected,
+.selected:hover {
+  background: var(--bg-raised);
+}
+
+.grid:focus-visible .active {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-right: 8px;
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+
+.name {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.sub {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.badge {
+  flex: none;
+  padding: 0 6px;
+  border: 1px solid var(--warn);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--warn);
+}
+
+.mark {
+  flex: none;
+  display: inline-flex;
+  color: var(--warn);
+}
+
+.num {
+  min-width: 0;
+  padding: 0 6px;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.footer {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 8px 18px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Columns: name, messages, size, share, last message. The name keeps a usable width: the share leaves first (the
+   detail panel shows it too), then the date. */
+.header,
+.row {
+  grid-template-columns: minmax(0, 1fr) 92px 92px 72px 140px;
+}
+
+@container list (max-width: 619px) {
+  .header,
+  .row {
+    grid-template-columns: minmax(0, 1fr) 92px 92px 140px;
+  }
+  .header > :nth-child(4),
+  .row > :nth-child(4) {
+    display: none;
+  }
+}
+
+@container list (max-width: 539px) {
+  .header,
+  .row {
+    grid-template-columns: minmax(0, 1fr) 84px 84px;
+  }
+  .header > :nth-child(5),
+  .row > :nth-child(5) {
+    display: none;
+  }
+}

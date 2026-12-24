@@ -1,0 +1,63 @@
+.section {
+  margin-top: 22px;
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.colCount {
+  width: 68px;
+}
+
+.colBytes {
+  width: 64px;
+}
+
+.heading {
+  padding: 0 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  vertical-align: top;
+  color: var(--text);
+}
+
+.numHead {
+  padding: 0 0 6px 6px;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: right;
+  vertical-align: top;
+  color: var(--text-muted);
+}
+
+.address,
+.num {
+  height: 26px;
+  padding: 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.address {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+.num {
+  padding-left: 6px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.addressText {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

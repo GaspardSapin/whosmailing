@@ -1,0 +1,568 @@
+// All user-facing French text of the application (spec 02-ui section 10). Keys are English, values French.
+// French typography: typographic apostrophes, a no-break space (\u00a0) before : ; ? ! and inside « ».
+// This is the only place where French may appear: the locale test scans the other folders.
+const NBSP = "\u00a0";
+
+export const fr = {
+  "app.name": "WhosMailing",
+
+  "language.button": `Langue${NBSP}: {name}`,
+  "language.menu": "Langues",
+  "language.blocked": "Terminez d’abord le déplacement vers la corbeille.",
+
+  "boot.loading.demo": "Chargement des données de démonstration…",
+  "boot.loading.database": "Chargement de la base…",
+  "boot.failed.title": "Impossible de charger les données",
+  "boot.retry": "Réessayer",
+  "boot.crash.title": "L’interface a rencontré une erreur",
+  "boot.crash.reload": "Recharger l’interface",
+
+  "sidebar.accounts": "Comptes",
+  "sidebar.addAccount": "Ajouter un compte",
+  "sidebar.accountOptions": "Options du compte",
+  "sidebar.surface": "Surface",
+  "sidebar.surface.size": "Taille",
+  "sidebar.surface.count": "Nombre",
+  "sidebar.box": "Boîte",
+  "sidebar.box.all": "Tous",
+  "sidebar.box.received": "Reçus",
+  "sidebar.box.sent": "Envoyés",
+  "sidebar.read": "Lecture",
+  "sidebar.read.all": "Tous",
+  "sidebar.read.unread": "Non lus",
+  "sidebar.read.read": "Lus",
+  "sidebar.groupBy": "Regrouper par",
+  "sidebar.addAxis": "Ajouter un axe",
+  "sidebar.axis.moveUp": "Monter",
+  "sidebar.axis.remove": "Retirer",
+  "sidebar.axis.drag": "Glisser pour réordonner",
+  "sidebar.axis.leaf": "Niveau des messages, toujours en dernier",
+  "sidebar.demoData": "Données de démonstration",
+  "sidebar.sync": "Synchroniser",
+  "sidebar.sync.noAccount": "Ajoutez d’abord un compte.",
+  "sidebar.sync.notConnected":
+    "Le compte affiché n’est pas connecté sur cet ordinateur. Ajoutez-le pour le synchroniser.",
+  "sidebar.sync.noScan":
+    "Analysez d’abord entièrement la boîte de ce compte et affichez ses résultats.",
+  "sidebar.sync.severalAccounts": "Plusieurs comptes sont affichés : choisissez-en un seul.",
+  "sidebar.sync.reconnect": "Reconnectez d’abord ce compte.",
+  "sidebar.sync.running": "Attendez la fin de l’opération en cours.",
+  "account.demo": "Démo",
+  "account.local": "Base locale",
+
+  "common.comingSoon": "Bientôt disponible",
+  "common.comingSoonStep": "Disponible à l’étape {step}",
+  "common.close": "Fermer",
+
+  "axis.domain": "Domaine",
+  "axis.sender": "Expéditeur",
+  "axis.message": "Message",
+  "axis.year": "Année",
+  "axis.label": "Libellé",
+  "axis.subdomain": "Sous-domaine",
+
+  "header.allMessages": "Tous les messages",
+  "header.toggleSidebar": "Afficher ou masquer les filtres",
+  "header.toggleDetail": "Afficher ou masquer le détail",
+  "header.view": "Mode d’affichage",
+  "header.view.treemap": "Carte",
+  "header.view.list": "Liste",
+  "header.search": "Rechercher",
+  "header.search.clear": "Effacer la recherche",
+  "header.up": "Niveau supérieur",
+  "header.breadcrumb": "Chemin",
+  "header.subtitle": "{size} · {count}",
+
+  "trash.title": "Corbeille",
+  "trash.send": "Envoyer à la corbeille",
+  "trash.disabled.demo": "Indisponible sur les données de démonstration.",
+  "trash.disabled.noScan": "Analysez d’abord le compte complètement.",
+  "trash.disabled.browser": "Disponible dans l’application de bureau seulement.",
+  "trash.disabled.severalAccounts": "Choisissez un seul compte dans la barre latérale.",
+  "trash.disabled.others": `Choisissez un groupe précis, pas «${NBSP}Autres${NBSP}».`,
+  "trash.disabled.running": "Une analyse ou un déplacement est en cours.",
+  "trash.disabled.platform":
+    "Le déplacement vers la corbeille n’est pas disponible dans cette version sur ce système : utilisez la ligne de commande (whosmailing trash).",
+  "trash.header.open": "Voir les envois à la corbeille",
+  "trash.planning": "Préparation de la sélection…",
+  "trash.verify.title": "Vérification auprès de Gmail",
+  "trash.verify.readOnly": `Lecture seule${NBSP}: rien n’est déplacé pendant cette étape.`,
+  "trash.verify.progress": "{done} sur {total} messages vérifiés",
+  "trash.confirm.title": "Envoyer à la corbeille de Gmail",
+  "trash.confirm.summary.one": "{n} message ({size}) sera envoyé à la corbeille.",
+  "trash.confirm.summary.other": "{n} messages ({size}) seront envoyés à la corbeille.",
+  "trash.confirm.node": "Sélection",
+  "trash.confirm.period": `Période${NBSP}: {first} – {last}`,
+  "trash.confirm.sample": "Exemples (les plus volumineux)",
+  "trash.confirm.col.size": "Taille",
+  "trash.confirm.col.date": "Date",
+  "trash.confirm.col.party": "Adresse",
+  "trash.confirm.leftOut": `Laissés de côté${NBSP}: suivis {starred}, brouillons {drafts}, envoyés {sent}.`,
+  "trash.confirm.vanished": `Laissés tels quels${NBSP}: disparus de Gmail {gone}, maintenant suivis ou en brouillon {protected}.`,
+  "trash.confirm.where":
+    "Les messages déplacés vont dans la Corbeille de Gmail. Gmail les y garde 30 jours, puis les supprime définitivement. WhosMailing lui-même ne supprime jamais rien définitivement.",
+  "trash.confirm.stale": `Votre dernière synchronisation date de {days} jours${NBSP}: synchronisez d’abord pour un résultat à jour.`,
+  "trash.confirm.typeCount": `Pour confirmer, saisissez le nombre de messages ({n}).`,
+  "trash.confirm.typeCount.label": "Nombre de messages",
+  "trash.confirm.typeCount.mismatch": "Ce n’est pas le nombre de messages.",
+  "trash.confirm.nothing":
+    "Plus aucun message à déplacer : ils n’existent plus dans Gmail ou ont été protégés.",
+  "trash.confirm.earlier.one": `{n} message déjà envoyé à la Corbeille n’apparaît plus dans Tous les messages${NBSP}: le déplacement a très probablement réussi. WhosMailing peut mettre sa liste à jour sans rien déplacer.`,
+  "trash.confirm.earlier.other": `{n} messages déjà envoyés à la Corbeille n’apparaissent plus dans Tous les messages${NBSP}: le déplacement a très probablement réussi. WhosMailing peut mettre sa liste à jour sans rien déplacer.`,
+  "trash.confirm.earlierPlus.one": `{n} autre message, déjà envoyé à la Corbeille, n’apparaît plus dans Tous les messages${NBSP}: il n’est pas compté ci-dessus et WhosMailing mettra sa liste à jour.`,
+  "trash.confirm.earlierPlus.other": `{n} autres messages, déjà envoyés à la Corbeille, n’apparaissent plus dans Tous les messages${NBSP}: ils ne sont pas comptés ci-dessus et WhosMailing mettra sa liste à jour.`,
+  "trash.confirm.update": "Mettre à jour",
+  "trash.confirm.cancel": "Annuler",
+  "trash.confirm.continue": "Continuer",
+  "trash.confirm.nativeNote": "Une fenêtre du système va vous demander de confirmer.",
+  "trash.run.title": "Envoi à la corbeille pour {email}",
+  "trash.run.verifying": "Vérification auprès de Gmail…",
+  "trash.run.moving": `Déplacement${NBSP}: {done} sur {total}`,
+  "trash.run.observing": "Contrôle du résultat…",
+  "trash.run.awaiting": "Confirmez dans la fenêtre qui vient de s’ouvrir.",
+  "trash.run.stop": "Arrêter",
+  "trash.result.done.one":
+    "{moved} message est dans la Corbeille de Gmail, récupérable pendant 30 jours.",
+  "trash.result.done.other":
+    "{moved} messages sont dans la Corbeille de Gmail, récupérables pendant 30 jours.",
+  "trash.result.nothing": "Aucun message n’a été déplacé.",
+  "trash.result.undo":
+    "WhosMailing ne peut pas les restaurer : ouvrez la Corbeille dans Gmail et déplacez-les vers la boîte de réception.",
+  "trash.result.partial.one": `WhosMailing n’a pas pu confirmer le déplacement de {failed} message. Il est peut-être déjà dans la Corbeille de Gmail${NBSP}: vérifiez-la. Relancer est sans risque${NBSP}: WhosMailing contrôle d’abord et ne déplace que ce qui est encore dans Tous les messages.`,
+  "trash.result.partial.other": `WhosMailing n’a pas pu confirmer le déplacement de {failed} messages. Ils sont peut-être déjà dans la Corbeille de Gmail${NBSP}: vérifiez-la. Relancer est sans risque${NBSP}: WhosMailing contrôle d’abord et ne déplace que ce qui est encore dans Tous les messages.`,
+  "trash.result.rest.one": `Il reste {n} message à déplacer ou à vérifier${NBSP}: relancez pour continuer.`,
+  "trash.result.rest.other": `Il reste {n} messages à déplacer ou à vérifier${NBSP}: relancez pour continuer.`,
+  "trash.result.stopped": "Arrêté. Relancez pour continuer : rien n’est perdu.",
+  "trash.result.retry": "Relancer",
+  "trash.result.declined": `Vous avez annulé${NBSP}: rien n’a été déplacé.`,
+  "trash.result.resume": "Reprendre",
+  "trash.error.title": "L’envoi à la corbeille n’a pas pu continuer",
+  "trash.error.rerun":
+    "Vous pouvez relancer : les messages déjà déplacés sont dans la Corbeille de Gmail.",
+  "trash.panel.title": "Envois à la corbeille",
+  "trash.panel.subtitle":
+    "Ici figurent les envois faits par WhosMailing, pas le contenu de la Corbeille de Gmail.",
+  "trash.panel.staged": "En attente",
+  "trash.panel.history": "Historique",
+  "trash.panel.empty": "Aucun envoi.",
+  "trash.panel.resume": "Reprendre",
+  "trash.panel.loading": "Lecture des envois…",
+  "trash.panel.detail": "{count} · {size} · {date}",
+  "trash.panel.moved.one": "{n} déplacé",
+  "trash.panel.moved.other": "{n} déplacés",
+  "trash.state.draft": "À confirmer",
+  "trash.state.confirmed": "Confirmé",
+  "trash.state.running": "En cours",
+  "trash.state.done": "Terminé",
+  "trash.state.aborted": "Interrompu",
+
+  "level.empty": "Aucun message ne correspond à ces filtres.",
+  "level.emptySearch": `Aucun résultat pour «${NBSP}{query}${NBSP}».`,
+  "level.others": "Autres",
+  "level.othersGroups.one": "Autres ({n} groupe)",
+  "level.othersGroups.other": "Autres ({n} groupes)",
+  "level.truncated": "{shown} affichés sur {total}",
+  "level.multiMembership": "Un message peut compter dans plusieurs libellés.",
+  "level.loading": "Mise à jour…",
+
+  "node.unknown.domain": "(domaine inconnu)",
+  "node.unknown.sender": "(expéditeur inconnu)",
+  "node.unknown.subdomain": "(hôte inconnu)",
+  "node.unknown.label": "(sans libellé)",
+  "node.unknown.message": "(expéditeur inconnu)",
+  "node.unknown.year": "(année inconnue)",
+
+  "badge.suspicious": "Suspect",
+  "warn.suspiciousHost":
+    "Ce domaine mélange des alphabets ou imite d’autres lettres : il peut se faire passer pour un domaine que vous connaissez. Méfiez-vous de ses messages : ne cliquez pas sur leurs liens et ne donnez aucune information. Il est affiché en lettres simples (il peut commencer par « xn-- ») et n’est jamais regroupé avec le domaine qu’il imite.",
+  "warn.impersonation":
+    "Le nom affiché contient une autre adresse e-mail que celle de l’expéditeur. Regardez l’adresse réelle de l’expéditeur, pas le nom, et méfiez-vous de ces messages.",
+  "warn.impersonation.name": `Nom affiché${NBSP}: {name}`,
+  "host.ipv6": "IPv6 (adresse littérale)",
+  "host.ipv6.hint":
+    "Ces expéditeurs écrivent leur adresse avec une IP littérale\u00a0; ils sont tous regroupés ici.",
+  "host.ipv4": "Adresse IP littérale",
+  "detail.idn": "Forme technique : {ascii}",
+  "detail.empty": "Sélectionnez un rectangle pour voir son détail.",
+  "detail.empty.list": "Sélectionnez une ligne pour voir son détail.",
+  "detail.volume": "Volume",
+  "detail.messages": "Messages",
+  "detail.share": "Part du niveau",
+  "detail.period": "Période",
+  "detail.byYear": "Par année",
+  "detail.yearSummary.one": "{year} · {n} message",
+  "detail.yearSummary.other": "{year} · {n} messages",
+  "detail.topSenders": "Principaux expéditeurs",
+  "detail.colMessages": "Messages",
+  "detail.colVolume": "Volume",
+  "detail.attachments": "Pièces jointes",
+  "detail.attachments.none": "Aucune pièce jointe",
+  "detail.attachments.notScanned": "Pièces jointes non analysées",
+  "detail.attachments.partial": `{scanned} messages analysés sur {total}${NBSP}: ces chiffres ne comptent que ceux-là.`,
+  "detail.attachments.noneOfScanned": "Aucune pièce jointe parmi les {scanned} messages analysés.",
+  "detail.attachments.estimated": "Tailles estimées d’après la structure des messages.",
+  "detail.attachments.howTo": "Lancez l’analyse des pièces jointes depuis la fenêtre Comptes.",
+  "detail.groups": "Groupes",
+  "detail.loading": "Chargement du détail…",
+  "attach.pdf": "PDF",
+  "attach.images": "Images",
+  "attach.archives": "Archives",
+  "attach.other": "Autres",
+
+  "list.label": "Liste des groupes",
+  "list.col.name": "Nom",
+  "list.col.messages": "Messages",
+  "list.col.volume": "Volume",
+  "list.col.share": "Part",
+  "list.col.last": "Dernier message",
+
+  "unit.o": "o",
+  "unit.ko": "ko",
+  "unit.mo": "Mo",
+  "unit.go": "Go",
+  "unit.to": "To",
+  "unit.msgShort": "msg",
+  "unit.messages.one": "{n} message",
+  "unit.messages.other": "{n} messages",
+
+  "treemap.label": "Carte des rectangles, {count} éléments",
+  "treemap.option": "{label}, {size}, {share}",
+  "tooltip.unread": "{n} non lus",
+  "debug.title": "Diagnostic",
+
+  "error.emptyGroupBy": "Choisissez au moins un axe de regroupement.",
+  "error.duplicateAxis": "Un axe de regroupement est présent deux fois.",
+  "error.messageNotLast": "L’axe Message doit toujours être le dernier.",
+  "error.pathTooDeep": "Ce niveau n’existe pas\u00a0: le chemin est trop profond.",
+  "error.pathAxisMismatch": "Le chemin ne correspond plus aux axes choisis.",
+  "error.missingGeneration": "Requête incomplète\u00a0: la version des données est manquante.",
+  "error.unknownKey": "Cet élément n’existe plus dans les données. Retour à la racine.",
+  "error.staleGeneration": "Les données ont changé pendant la requête. Actualisation…",
+  "error.sqlite": "La base de données a signalé une erreur.",
+  "error.io": "Impossible de lire le fichier de la base.",
+  "error.outOfMemory":
+    "Mémoire insuffisante pour charger cette base. Fermez d’autres applications et réessayez.",
+  "error.timeout":
+    "La lecture de la base a dépassé {secs} s. Le disque ou le dossier est peut-être lent (réseau, cloud). Ce n’est pas le signe d’une base endommagée\u00a0: réessayez.",
+  "error.timeout.plain":
+    "La lecture de la base a pris trop de temps. Le disque ou le dossier est peut-être lent (réseau, cloud)\u00a0: le fichier n’est pas en cause. Réessayez.",
+  "error.schemaTooNew": "Cette base a été créée par une version plus récente de WhosMailing.",
+  "error.corrupt": "La base de données est illisible ou endommagée. Elle n’a pas été modifiée.",
+  "error.invalidInput": "Chemin ou valeur refusé par mesure de sécurité.",
+  "error.notFound": "Base de données introuvable.",
+  "error.store": "Erreur inattendue du stockage.",
+  "error.busy":
+    "La base est utilisée par une autre fenêtre ou commande WhosMailing. Réessayez dans un instant.",
+  "error.badRequest": "Requête invalide.",
+  "error.notInitialized": "Les données ne sont pas encore chargées.",
+  "error.unsupported": "Cette fonction n’est pas disponible dans cette version.",
+  "error.internal":
+    "Erreur interne inattendue. Réessayez\u00a0; si elle persiste, redémarrez l’application.",
+  "error.backendUnavailable":
+    "La partie de WhosMailing qui traite les données n’a pas pu démarrer.",
+  "error.authNotConfigured": "Aucun client OAuth Google n’est configuré.",
+  "error.authBusy": "Une connexion de compte est déjà en cours.",
+  "error.authCancelled": "Connexion annulée.",
+  "error.authTimedOut": "Aucune réponse du navigateur après {secs} s. Réessayez.",
+  "error.authTimedOut.plain": "Aucune réponse du navigateur. Réessayez.",
+  "error.authDenied": "Google n’a pas accordé l’accès. Le compte n’a pas été ajouté.",
+  "error.authFailed":
+    "La connexion à Google a échoué. Réessayez ; si le problème persiste, vérifiez la configuration OAuth.",
+  "error.authRevoked":
+    "L’autorisation a expiré ou a été retirée. Reconnectez ce compte : tant que WhosMailing est en phase de test chez Google, la connexion doit être refaite tous les 7 jours.",
+  "error.authRevoked.appPassword":
+    "Le mot de passe d’application de ce compte n’est plus enregistré sur cet ordinateur. Saisissez-en un nouveau.",
+  "error.imapAuthFailed.appPassword":
+    "Gmail a refusé ce mot de passe d’application. Vérifiez l’adresse, puis saisissez-en un nouveau.",
+  "error.keyringUnavailable":
+    "Le coffre de mots de passe du système est inaccessible : WhosMailing ne peut ni lire ni enregistrer vos informations de connexion. Sous Windows, le Gestionnaire d’identification ne répond pas : redémarrez l’ordinateur, puis réessayez. Sous Linux, installez un coffre de mots de passe (par exemple GNOME Keyring) et déverrouillez-le, puis réessayez.",
+  "error.appPasswordFormat": `Ce n’est pas un mot de passe d’application${NBSP}: il faut exactement 16 lettres minuscules (les espaces sont ignorés). Votre mot de passe Google habituel ne convient pas et ne doit jamais être saisi ici.`,
+  "error.appPasswordRejected":
+    "Gmail a refusé ce mot de passe d’application. WhosMailing ne réessaiera pas tant qu’un nouveau code n’est pas saisi, pour ne pas bloquer votre compte. Vérifiez l’adresse, créez un nouveau mot de passe d’application chez Google, puis collez-le.",
+  "error.browserUnavailable": "Impossible d’ouvrir le navigateur par défaut.",
+  "error.imapAuthFailed":
+    "Gmail a refusé l’identification. Vérifiez l’adresse saisie et que l’accès IMAP est autorisé, puis reconnectez le compte.",
+  "error.networkUnavailable": "Impossible de joindre Google. Vérifiez la connexion Internet.",
+  "error.tlsFailed":
+    "La connexion sécurisée a été refusée : le certificat du serveur n’est pas valide. Rien n’a été envoyé.",
+  "error.imapProtocol": "Réponse inattendue du serveur Gmail.",
+  "error.mailboxNotFound": "Ce dossier n’existe pas sur ce compte.",
+  "error.accountNotFound": "Ce compte est inconnu.",
+  "error.invalidEmail": "Saisissez une adresse e-mail valide.",
+  "error.scanBusy": "Une analyse est déjà en cours.",
+  "error.scanRefused": "L’analyse ne peut pas démarrer pour ce compte.",
+  "error.scanRefused.allMailHidden":
+    "Le dossier « Tous les messages » est masqué dans les réglages IMAP de Gmail : l’analyse serait incomplète. Affichez-le (Paramètres Gmail > Libellés > IMAP), puis réessayez.",
+  "error.scanRefused.sentHidden":
+    "Le dossier « Messages envoyés » est masqué dans les réglages IMAP de Gmail : les messages envoyés ne pourraient pas être distingués. Affichez-le, puis réessayez.",
+  "error.scanRefused.demoDatabase":
+    "Cette base contient des données de démonstration. Utilisez une autre base pour une vraie analyse.",
+  "error.scanRefused.mailboxTooLarge":
+    "Cette boîte contient plus de messages que WhosMailing n’en accepte.",
+  "error.scanRefused.noCompleteScan":
+    "Aucune analyse complète n’existe encore pour ce compte : lancez d’abord une analyse.",
+  "error.scanRefused.fullScanNeeded":
+    "Gmail a renouvelé l’identifiant de ce dossier : une nouvelle analyse complète est nécessaire.",
+  "error.trashRefused": "Cette demande a été refusée : rien n’a été déplacé.",
+  "error.trashRefused.demoDatabase":
+    "Cette base contient des données de démonstration : rien ne peut être déplacé.",
+  "error.trashRefused.noCompleteScan": "Analysez d’abord le compte complètement.",
+  "error.trashRefused.fullScanNeeded":
+    "Gmail a renouvelé l’identifiant de ce dossier : une nouvelle analyse complète est nécessaire.",
+  "error.trashRefused.planEmpty": `Aucun message à déplacer${NBSP}: les messages suivis, les brouillons et les messages envoyés sont laissés de côté.`,
+  "error.trashRefused.planTooLarge": `Trop de messages${NBSP}: affinez la sélection (année, expéditeur).`,
+  "error.trashRefused.planExpired": `Cet envoi a expiré${NBSP}: préparez-le de nouveau.`,
+  "error.trashRefused.planChanged": `Cet envoi ne correspond plus à ce qui a été préparé${NBSP}: préparez-le de nouveau.`,
+  "error.trashRefused.confirmMismatch":
+    "Le code de confirmation ne correspond pas à cet envoi : rien n’a été fait.",
+  "error.trashRefused.batchNotFound": "Cet envoi n’existe pas ou n’appartient pas à ce compte.",
+  "error.trashRefused.alreadyDone": "Cet envoi est déjà terminé.",
+  "error.trashRefused.allMailHidden": `Le dossier «${NBSP}Tous les messages${NBSP}» est masqué dans les réglages IMAP de Gmail${NBSP}: rien n’a été fait.`,
+  "error.trashRefused.trashHidden": `Le dossier «${NBSP}Corbeille${NBSP}» est masqué dans les réglages IMAP de Gmail${NBSP}: rien n’a été fait.`,
+  "error.trashRefused.moveUnsupported": `Gmail ne permet pas de déplacer les messages de ce compte${NBSP}: rien n’a été fait.`,
+  "error.trashRefused.realAccountNotAllowed":
+    "Cette action n’est pas autorisée depuis l’application.",
+  "error.trashRefused.unprotectedPlan":
+    "Cet envoi a été préparé en ligne de commande sans protéger les messages suivis : il ne peut être confirmé que depuis la ligne de commande.",
+  "error.trashRefused.unsupportedPlatform":
+    "Le déplacement vers la corbeille n’est pas disponible dans cette version sur ce système : rien n’a été fait. Utilisez la ligne de commande (whosmailing trash).",
+  "error.desktopOnly": "Disponible uniquement dans l’application de bureau.",
+  "error.unknown": "Une erreur inattendue est survenue.",
+
+  "welcome.title": "Bienvenue dans WhosMailing",
+  "welcome.what":
+    "WhosMailing montre qui remplit votre boîte Gmail, sous forme de carte, par adresse ou par domaine.",
+  "welcome.demo":
+    "Ce que vous voyez est une démonstration générée sur cet ordinateur : rien n’est lu dans votre boîte.",
+  "welcome.connect":
+    "Pour analyser votre propre boîte, ajoutez votre compte Gmail avec un mot de passe d’application : aucun compte développeur n’est nécessaire. WhosMailing lit votre boîte en lecture seule pendant l’analyse.",
+  "oauthHelp.title": "Comment ajouter votre client OAuth",
+  "oauthHelp.intro":
+    "Pour vous connecter, WhosMailing a besoin de votre propre client OAuth Google :",
+  "oauthHelp.step1":
+    "Créez un client de type « Application de bureau » dans la console Google Cloud, en suivant le fichier GOOGLE-SETUP.md livré avec l’application.",
+  "oauthHelp.step2":
+    "Enregistrez le fichier JSON téléchargé sous le nom oauth-client.json dans le dossier de configuration de WhosMailing (GOOGLE-SETUP.md indique où il se trouve). Si vous avez la ligne de commande, « whosmailing auth client --import » avec ce fichier fait cette copie pour vous.",
+  "oauthHelp.step3":
+    "Revenez ici et cliquez sur « Réessayer » (ou sur « Continuer dans le navigateur » si le formulaire est affiché) : WhosMailing relit le fichier à chaque tentative, inutile de le redémarrer.",
+  "about.open": "À propos",
+  "about.title": "À propos de WhosMailing",
+  "about.version": "Version {version}",
+  "about.license": "Licence : GNU AGPL v3 (AGPL-3.0-only).",
+  "about.local":
+    "Vos messages sont lus directement depuis Gmail. WhosMailing lui-même n’envoie rien, ni à nous ni à personne d’autre. Dans la version du Microsoft Store, Microsoft peut collecter des données d’utilisation et de plantage et nous en transmettre une partie.",
+  "about.sourceUnknown":
+    "Le code source de chaque version est indiqué dans le fichier SOURCE.txt livré avec l’application.",
+  "about.notices":
+    "Les licences des composants tiers sont dans le fichier THIRD-PARTY-NOTICES.md livré avec l’application.",
+  "accounts.dialog.title": "Ajouter un compte Gmail",
+  "accounts.dialog.intro":
+    "WhosMailing ouvre la page de connexion de Google dans votre navigateur. Il ne voit jamais votre mot de passe.",
+  "accounts.tabs.label": "Mode de connexion",
+  "accounts.method.appPassword": "Mot de passe d’application",
+  "accounts.method.google": "Connexion avec Google",
+  "accounts.method.badge.appPassword": "Mot de passe d’application",
+  "accounts.method.badge.google": "Google",
+  "accounts.appPassword.intro": `Créez chez Google un «${NBSP}mot de passe d’application${NBSP}»${NBSP}: un code de 16 lettres. Traitez-le comme un mot de passe${NBSP}: il donne accès à tous vos messages (lire, envoyer, supprimer).`,
+  "accounts.appPassword.steps.label": "Les trois étapes",
+  "accounts.appPassword.step1":
+    "Chez Google, activez la validation en deux étapes de votre compte (si ce n’est pas déjà fait).",
+  "accounts.appPassword.step2":
+    "Ouvrez la page des mots de passe d’application, saisissez WhosMailing comme nom, puis cliquez sur « Créer ».",
+  "accounts.appPassword.step3":
+    "Copiez les 16 lettres affichées par Google et collez-les ci-dessous.",
+  "accounts.appPassword.openPage": "Ouvrir la page Google",
+  "accounts.appPassword.noPage": `Google n’affiche pas cette page${NBSP}? C’est que la validation en deux étapes n’est pas encore activée sur ce compte${NBSP}: faites d’abord l’étape 1, puis rouvrez la page.`,
+  "accounts.appPassword.field.label": "Mot de passe d’application",
+  "accounts.appPassword.field.hint": "16 lettres. Collez-le tel quel : les espaces sont ignorés.",
+  "accounts.appPassword.neverReal": `N’entrez jamais votre vrai mot de passe Google ici${NBSP}: seul un mot de passe d’application de 16 lettres est accepté.`,
+  "accounts.appPassword.stored": `WhosMailing garde ce code sur votre ordinateur, dans le coffre de mots de passe du système (sous Windows${NBSP}: le Gestionnaire d’identification). Il n’est envoyé qu’à Gmail et n’est jamais affiché.`,
+  "accounts.appPassword.know.title": "À savoir sur ce code",
+  "accounts.appPassword.know": `Ce code n’a pas de date d’expiration. Ne le partagez pas et ne le gardez pas ailleurs. Changer votre mot de passe Google l’annule${NBSP}; vous pouvez aussi le supprimer chez Google à tout moment.`,
+  "accounts.appPassword.unavailable.title": "Cette méthode ne marche pas pour votre compte ?",
+  "accounts.appPassword.unavailable":
+    "Google ne propose pas les mots de passe d’application aux comptes professionnels ou scolaires, aux comptes en protection avancée, ni à ceux dont la seule seconde étape est une clé de sécurité. Ces comptes pourront peut-être utiliser « Connexion avec Google » (plus technique, non essayé avec un tel compte). Google déconseille d’ailleurs cette méthode quand la connexion avec Google est possible.",
+  "accounts.appPassword.submit": "Ajouter le compte",
+  "accounts.appPassword.switchNote": `Ce compte est déjà connecté avec Google. Le mot de passe d’application le remplace${NBSP}; WhosMailing essaiera de retirer l’ancien accès Google, et vous dira si ce n’est pas possible.`,
+  "accounts.appPassword.replaceNote":
+    "Ce compte a déjà un mot de passe d’application. Le nouveau le remplace.",
+  "accounts.appPassword.clearedOnError":
+    "Le champ a été vidé : collez à nouveau le mot de passe d’application.",
+  "accounts.appPassword.retry": "Saisir à nouveau le mot de passe d’application",
+  "accounts.credentialsRejected": "Mot de passe d’application refusé : saisissez-en un nouveau",
+  "accounts.menu.newPassword": "Saisir un nouveau mot de passe d’application",
+  "accounts.disconnect.confirmAppPassword": `Supprimer le mot de passe d’application de cet ordinateur${NBSP}? WhosMailing ne peut pas le supprimer chez Google${NBSP}: faites-le vous-même dans votre compte Google (Sécurité, puis Mots de passe d’application). Vos messages et les données déjà analysées ne sont pas touchés.`,
+  "accounts.disconnect.doneAppPassword":
+    "Mot de passe d’application supprimé de cet ordinateur. Pensez à le retirer aussi chez Google.",
+  "accounts.disconnect.openPage": "Ouvrir la page Google",
+  "accounts.replaced.appPasswordStillWorks": `L’ancien mot de passe d’application fonctionne encore tant que vous ne l’avez pas supprimé chez Google${NBSP}: faites-le dans votre compte Google (Sécurité, puis Mots de passe d’application).`,
+  "accounts.replaced.notRemovedHere": `L’ancien accès n’a pas pu être supprimé de cet ordinateur. Sous Windows, ouvrez le Gestionnaire d’identification et supprimez l’entrée de WhosMailing dont le nom commence par «${NBSP}{prefix}${NBSP}» et se termine par «${NBSP}.WhosMailing${NBSP}» («${NBSP}.WhosMailing.Store${NBSP}» pour la version du Microsoft Store) (gardez l’autre, elle sert au nouvel accès)${NBSP}; sur un autre système, supprimez cette entrée du coffre de mots de passe du système.`,
+  "accounts.appPassword.clipboardHint": `Le code est peut-être encore dans le presse-papiers. Sous Windows, appuyez sur Windows + V, puis «${NBSP}Effacer tout${NBSP}».`,
+  "accounts.disconnect.revokeOldFailed":
+    "L’ancien accès Google n’a pas pu être retiré. Retirez-le vous-même dans votre compte Google (Sécurité, puis Applications tierces ayant accès au compte).",
+  "oauthHelp.orPassword":
+    "Plus simple : connectez-vous avec un mot de passe d’application, sans client OAuth.",
+  "oauthHelp.usePassword": "Utiliser un mot de passe d’application",
+  "accounts.readOnlyNote":
+    "La connexion et l’analyse sont en lecture seule. WhosMailing ne déplace des messages vers la corbeille que si vous le confirmez, et n’en supprime jamais définitivement.",
+  "accounts.email.label": "Adresse Gmail",
+  "accounts.email.placeholder": "prenom.nom@gmail.com",
+  "accounts.start": "Continuer dans le navigateur",
+  "accounts.cancel": "Annuler",
+  "accounts.close": "Fermer",
+  "accounts.retry": "Réessayer",
+  "accounts.scanNow": "Analyser ma boîte",
+  "accounts.later": "Plus tard",
+  "accounts.folders.detected": "Dossiers détectés",
+  "accounts.rejectedHint": "Saisissez d’abord un nouveau mot de passe d’application.",
+  "accounts.phase.starting": "Préparation…",
+  "accounts.phase.waitingForBrowser": "En attente de votre autorisation dans le navigateur…",
+  "accounts.phase.exchangingCode": "Échange sécurisé avec Google…",
+  "accounts.phase.checkingMailbox": "Vérification de la boîte aux lettres…",
+  "accounts.phase.done": "Compte ajouté.",
+  "accounts.phase.cancelled": "Connexion annulée.",
+  "accounts.phase.failed": "La connexion a échoué.",
+  "accounts.elapsed": "{secs} s écoulées sur {max} s",
+  "accounts.connected": "Connecté",
+  "accounts.credentialsMissing": "Reconnexion nécessaire",
+  "accounts.credentialsMissing.appPassword":
+    "Mot de passe d’application absent de cet ordinateur : saisissez-en un nouveau",
+  "accounts.menu.folders": "Voir les dossiers",
+  "accounts.menu.disconnect": "Se déconnecter",
+  "accounts.menu.reconnect": "Se reconnecter",
+  "accounts.disconnect.confirm":
+    "Retirer chez Google l’accès de WhosMailing à {email} et supprimer de cet ordinateur les informations de connexion ? Les messages et les données déjà analysées ne sont pas touchés.",
+  "accounts.disconnect.revokeFailed":
+    "L’accès n’a pas pu être retiré chez Google ; vous pouvez le retirer vous-même dans les réglages de votre compte Google. Les informations de connexion sont supprimées de cet ordinateur.",
+  "accounts.disconnect.working": "Déconnexion…",
+  "accounts.disconnect.done": "Compte déconnecté.",
+  "accounts.folders.title": "Dossiers",
+  "accounts.folders.loading": "Chargement des dossiers…",
+  "accounts.folders.others.one": "{n} autre libellé",
+  "accounts.folders.others.other": "{n} autres libellés",
+  "accounts.folders.missing":
+    "Dossiers masqués dans les réglages IMAP de Gmail : {names}. L’analyse serait incomplète.",
+  "accounts.use.all": "Tous les messages",
+  "accounts.use.sent": "Envoyés",
+  "accounts.use.trash": "Corbeille",
+  "accounts.use.junk": "Spam",
+  "accounts.use.drafts": "Brouillons",
+  "accounts.use.important": "Important",
+  "accounts.use.flagged": "Suivis",
+  "accounts.use.archive": "Archives",
+  "accounts.use.inbox": "Boîte de réception",
+  "accounts.desktopOnly": "Disponible uniquement dans l’application de bureau.",
+  "accounts.scan.never": "Jamais analysé",
+  "accounts.scan.summary.one": "{n} message analysé",
+  "accounts.scan.summary.other": "{n} messages analysés",
+  "accounts.scan.incomplete": "Analyse incomplète",
+  "accounts.scan.syncedAt": "Synchronisé le {date}",
+  "accounts.attachments.start": "Analyser les pièces jointes",
+  "accounts.attachments.update": "Mettre à jour les pièces jointes",
+  "accounts.attachments.never": `Pièces jointes${NBSP}: non analysées`,
+  "accounts.attachments.doneAt": "Pièces jointes analysées le {date}",
+  "accounts.attachments.stale":
+    "Des messages sont arrivés depuis la dernière analyse des pièces jointes.",
+  "accounts.attachments.cost":
+    "Lit la structure des messages, jamais leur contenu ni leurs pièces jointes.",
+
+  "duration.seconds": "{s} s",
+  "duration.minutes": "{m} min {s} s",
+  "duration.hours": "{h} h {m} min",
+
+  "scan.start": "Analyser",
+  "scan.resume": "Reprendre l’analyse",
+  "scan.rescan": "Analyser à nouveau",
+  "scan.sync": "Synchroniser",
+  "scan.view": "Voir les résultats",
+  "scan.cancel": "Arrêter",
+  "scan.retry": "Réessayer",
+  "scan.title": "Analyse de {email}",
+  "scan.readOnlyNote":
+    "Lecture seule : seuls les en-têtes sont téléchargés. L’analyse ne lit pas le contenu des messages, n’en déplace et n’en supprime aucun.",
+  "scan.notScanned": "Les dossiers Spam et Corbeille ne sont pas analysés.",
+  "scan.phase.connecting": "Connexion à Gmail…",
+  "scan.phase.planning": "Préparation de l’analyse…",
+  "scan.phase.scanning": "Analyse en cours…",
+  "scan.phase.finishing": "Enregistrement…",
+  "scan.phase.done": "Analyse terminée.",
+  "scan.phase.stopped": "Analyse interrompue.",
+  "scan.phase.failed": "L’analyse a échoué.",
+  "scan.percent": "{percent} % analysé (estimation)",
+  "scan.counts": "{done} sur {total} messages",
+  "scan.rate": "{rate} messages/s",
+  "scan.eta": "Temps restant estimé : {eta}",
+  "scan.connections.one": "{n} connexion",
+  "scan.connections.other": "{n} connexions",
+  "scan.bytesToday": "Téléchargé aujourd’hui : {used} sur {limit}",
+  "scan.throttled": "Gmail ralentit les requêtes. Reprise automatique dans {secs} s.",
+  "scan.stop.cancelled":
+    "Analyse arrêtée. La progression est enregistrée : vous pouvez la reprendre.",
+  "scan.stop.dailyBudget":
+    "Limite quotidienne de téléchargement de Gmail presque atteinte. La progression est enregistrée : reprenez l’analyse demain.",
+  "scan.stop.throttled":
+    "Gmail limite les requêtes de ce compte depuis trop longtemps. La progression est enregistrée : réessayez plus tard.",
+  "scan.gaps.one":
+    "Analyse terminée, mais {n} lot n’a pas pu être lu. Relancez l’analyse pour le reprendre.",
+  "scan.gaps.other":
+    "Analyse terminée, mais {n} lots n’ont pas pu être lus. Relancez l’analyse pour les reprendre.",
+  "scan.restarted":
+    "Gmail a renouvelé l’identifiant de ce dossier : l’analyse a recommencé depuis le début.",
+  "scan.skipped.one": "{n} message n’a pas pu être lu et a été ignoré.",
+  "scan.skipped.other": "{n} messages n’ont pas pu être lus et ont été ignorés.",
+  "scan.engineLost":
+    "Impossible de lire la progression pour le moment. Nouvelle tentative en cours…",
+  "scan.refused.title": "Analyse impossible",
+  "scan.sync.title": "Synchronisation de {email}",
+  "scan.sync.stage.newMessages": "Recherche des nouveaux messages…",
+  "scan.sync.stage.changes": "Mise à jour des messages lus et des libellés…",
+  "scan.sync.stage.deletions": "Recherche des messages supprimés…",
+  "scan.sync.added.one": "{n} nouveau message",
+  "scan.sync.added.other": "{n} nouveaux messages",
+  "scan.sync.updated.one": "{n} message modifié",
+  "scan.sync.updated.other": "{n} messages modifiés",
+  "scan.sync.removed.one": "{n} message supprimé",
+  "scan.sync.removed.other": "{n} messages supprimés",
+  "scan.sync.recovered.one": "{n} message récupéré",
+  "scan.sync.recovered.other": "{n} messages récupérés",
+  "scan.sync.upToDate": "Déjà à jour : rien n’a changé depuis la dernière synchronisation.",
+  "scan.sync.done": "Synchronisation terminée.",
+  "scan.sync.gaps.one":
+    "Synchronisation terminée, mais {n} modification n’a pas pu être lue. Relancez la synchronisation.",
+  "scan.sync.gaps.other":
+    "Synchronisation terminée, mais {n} modifications n’ont pas pu être lues. Relancez la synchronisation.",
+  "scan.sync.modseqReset":
+    "Gmail a repris à zéro son suivi des changements : tous les états de lecture et libellés ont été relus.",
+  "scan.sync.stop.cancelled": "Synchronisation arrêtée. Relancez-la pour la terminer.",
+  "scan.sync.stop.dailyBudget":
+    "Limite quotidienne de téléchargement de Gmail presque atteinte. Relancez la synchronisation demain.",
+  "scan.sync.stop.throttled":
+    "Gmail limite les requêtes de ce compte depuis trop longtemps. Réessayez plus tard.",
+  "scan.sync.failed": "La synchronisation a échoué.",
+  "scan.attachments.title": "Analyse des pièces jointes de {email}",
+  "scan.attachments.running": "Lecture de la structure des messages…",
+  "scan.attachments.progress": "{done} messages sur {total}",
+  "scan.attachments.percent": `{percent}${NBSP}%`,
+  "scan.attachments.found.one": "{n} message avec pièce jointe",
+  "scan.attachments.found.other": "{n} messages avec pièces jointes",
+  "scan.attachments.unreadable.one":
+    "{n} message dont la structure est illisible (compté sans pièce jointe)",
+  "scan.attachments.unreadable.other":
+    "{n} messages dont la structure est illisible (comptés sans pièce jointe)",
+  "scan.attachments.upToDate": `Déjà à jour${NBSP}: tous les messages ont été analysés.`,
+  "scan.attachments.done": "Analyse des pièces jointes terminée.",
+  "scan.attachments.gaps.one":
+    "Analyse terminée, mais {n} lot n’a pas pu être lu. Relancez l’analyse.",
+  "scan.attachments.gaps.other":
+    "Analyse terminée, mais {n} lots n’ont pas pu être lus. Relancez l’analyse.",
+  "scan.attachments.mismatch":
+    "Analyse terminée, mais les données locales ne correspondent pas à la base. Relancez l’analyse.",
+  "scan.attachments.stop.cancelled": "Analyse arrêtée. Relancez-la pour la terminer.",
+  "scan.attachments.stop.dailyBudget":
+    "Limite quotidienne de téléchargement de Gmail presque atteinte. Relancez l’analyse demain.",
+  "scan.attachments.stop.throttled":
+    "Gmail limite les requêtes de ce compte depuis trop longtemps. Réessayez plus tard.",
+  "scan.attachments.failed": "L’analyse des pièces jointes a échoué.",
+} as const;
+
+export type LocaleKey = keyof typeof fr;

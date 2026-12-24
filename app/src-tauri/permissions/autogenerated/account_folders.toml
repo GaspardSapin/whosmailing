@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-account-folders"
+description = "Enables the account_folders command without any pre-configured scope."
+commands.allow = ["account_folders"]
+
+[[permission]]
+identifier = "deny-account-folders"
+description = "Denies the account_folders command without any pre-configured scope."
+commands.deny = ["account_folders"]

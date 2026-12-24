@@ -1,0 +1,42 @@
+[package]
+name = "whosmailing-model"
+description = "WhosMailing core model: columnar mailbox metadata, interning, aggregation queries, demo generator (pure, wasm-compatible)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+bench = false                   # Criterion options go to the bench targets only
+
+[features]
+default = ["parallel", "serde"]
+parallel = ["dep:rayon"]
+serde = ["dep:serde"]
+
+[dependencies]
+hashbrown = { workspace = true }
+thiserror = { workspace = true }
+rayon = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+criterion = { workspace = true }
+serde_json = { workspace = true }
+
+[[bench]]
+name = "aggregate"
+harness = false
+
+[[bench]]
+name = "demo"
+harness = false
+
+[[bench]]
+name = "intern"
+harness = false
+
+[lints]
+workspace = true

@@ -1,0 +1,281 @@
+# WhosMailing CI: evidence, with a date, that the code builds and passes the headless tests on Linux x86-64 and on macOS
+# Apple Silicon (spec docs/specs/08-polish-packaging.md section 21). Everything here runs on fake data: the fake Gmail on
+# 127.0.0.1, demo databases, the test certificate authority. No account, no token, no keyring, no client file.
+#
+# Runs are few and chosen: a push to a `ci/**` or `release/**` branch, or a manual run. There is no pull-request trigger,
+# no timed trigger and no trigger on `main`. The macOS job costs several times a Linux minute: it runs by hand or on
+# `release/**` only. A run never creates a tag, a release or a comment.
+#
+# Every action is GitHub-owned and pinned by its 40-hex commit; the release tag is the trailing comment. Updating a pin is
+# a reviewed commit.
+name: ci
+
+on:
+  push:
+    branches:
+      - 'ci/**'
+      - 'release/**'
+  workflow_dispatch:
+    inputs:
+      bundles:
+        description: 'also build the .deb (Linux) and the .dmg (macOS)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
+  RUST_BACKTRACE: '1'
+
+jobs:
+  # Linux is three jobs that start together on three fresh runners, because their slow parts do not depend on each other:
+  # the workspace (build, tests, wasm, network surface), the UI (wasm engine, vitest, static checks) and the Tauri shell
+  # (clippy, tests, release build, bundle). Each one fails or passes on its own.
+  linux:
+    name: linux (workspace)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build packages (the keyring crate needs D-Bus headers, SQLite and aws-lc need a C compiler)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libdbus-1-dev
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: cargo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-${{ runner.arch }}-
+      - name: 'Toolchain (reads rust-toolchain.toml: components and the wasm32 target) and lockfile check'
+        run: |
+          rustup toolchain install --no-self-update
+          rustup show
+          cargo metadata --locked --format-version 1 > /dev/null
+      - name: make build
+        run: make build
+      - name: make test
+        run: make test
+      - name: make test-nodefault
+        run: make test-nodefault
+      - name: make wasm
+        run: make wasm
+      - name: make check-net
+        run: make check-net
+
+  linux-ui:
+    name: linux (ui)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: wasm-bindgen version pinned by the Makefile
+        id: wb
+        run: echo "version=$(sed -n 's/^WASM_BINDGEN_VERSION := //p' Makefile)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: cargo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-${{ runner.arch }}-
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/bin/wasm-bindgen
+          key: wasm-bindgen-${{ runner.os }}-${{ runner.arch }}-${{ steps.wb.outputs.version }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.x'
+      - name: Toolchain, lockfile check, wasm-bindgen CLI at the pinned version, npm 12 (package.json engines)
+        run: |
+          rustup toolchain install --no-self-update
+          rustup show
+          cargo metadata --locked --format-version 1 > /dev/null
+          if [ "$(wasm-bindgen --version 2>/dev/null)" != "wasm-bindgen ${{ steps.wb.outputs.version }}" ]; then
+            cargo install --locked wasm-bindgen-cli --version "${{ steps.wb.outputs.version }}"
+          fi
+          npm install --global npm@12
+          node --version
+          npm --version
+      - name: make ui-install
+        run: make ui-install
+      - name: make test-ui (builds app/wasm-pkg, then both vitest projects)
+        run: make test-ui
+      - name: make ui-check
+        run: make ui-check
+      - name: make types-check
+        run: make types-check
+
+  linux-shell:
+    name: linux (tauri shell)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Package names come from the Tauri prerequisites for Debian and Ubuntu; the first run corrects any that moved.
+      - name: Build packages (WebKitGTK 4.1, GTK 3, D-Bus, and what the shell's crates link)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libwebkit2gtk-4.1-dev libgtk-3-dev libdbus-1-dev libxdo-dev librsvg2-dev
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: cargo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-${{ runner.arch }}-
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.x'
+      - name: Toolchain, lockfile check, npm 12 (package.json engines)
+        run: |
+          rustup toolchain install --no-self-update
+          rustup show
+          cargo metadata --locked --format-version 1 > /dev/null
+          npm install --global npm@12
+          node --version
+          npm --version
+      - name: make ui-install
+        run: make ui-install
+      - name: make app-lint
+        run: make app-lint
+      - name: make app-test
+        run: make app-test
+      - name: make app-build (release shell, no installer)
+        run: make app-build
+      - name: .deb (release branches, or a manual run with bundles on)
+        if: ${{ inputs.bundles || startsWith(github.ref, 'refs/heads/release/') }}
+        run: |
+          npm run tauri --prefix app -- build --bundles deb
+          cd target/release/bundle/deb
+          sha256sum -- *.deb > SHA256SUMS
+          cat SHA256SUMS
+      - name: Upload the .deb and its checksum
+        if: ${{ inputs.bundles || startsWith(github.ref, 'refs/heads/release/') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: whosmailing-deb
+          path: |
+            target/release/bundle/deb/*.deb
+            target/release/bundle/deb/SHA256SUMS
+          retention-days: 3
+          if-no-files-found: error
+
+  # One job on purpose: macOS minutes are billed at a multiple of Linux minutes, and three jobs would pay three cold builds.
+  # Manual or `release/**` only.
+  macos:
+    name: macos (arm64)
+    if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/release/') }}
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: wasm-bindgen version pinned by the Makefile
+        id: wb
+        run: echo "version=$(sed -n 's/^WASM_BINDGEN_VERSION := //p' Makefile)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: cargo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-${{ runner.arch }}-
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/bin/wasm-bindgen
+          key: wasm-bindgen-${{ runner.os }}-${{ runner.arch }}-${{ steps.wb.outputs.version }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.x'
+      - name: Toolchain, lockfile check, wasm-bindgen CLI at the pinned version, npm 12 (package.json engines)
+        run: |
+          rustup toolchain install --no-self-update
+          rustup show
+          cargo metadata --locked --format-version 1 > /dev/null
+          if [ "$(wasm-bindgen --version 2>/dev/null)" != "wasm-bindgen ${{ steps.wb.outputs.version }}" ]; then
+            cargo install --locked wasm-bindgen-cli --version "${{ steps.wb.outputs.version }}"
+          fi
+          npm install --global npm@12
+          make --version | head -n 1
+          node --version
+          npm --version
+      - name: make ui-install
+        run: make ui-install
+      - name: make check-net
+        run: make check-net
+      - name: make build
+        run: make build
+      - name: make test
+        run: make test
+      - name: make test-nodefault
+        run: make test-nodefault
+      - name: make wasm
+        run: make wasm
+      - name: make test-ui
+        run: make test-ui
+      - name: make ui-check
+        run: make ui-check
+      - name: make types-check
+        run: make types-check
+      - name: make app-lint
+        run: make app-lint
+      - name: make app-test
+        run: make app-test
+      - name: make app-build (release shell, no installer)
+        run: make app-build
+      - name: .dmg (release branches, or a manual run with bundles on)
+        if: ${{ inputs.bundles || startsWith(github.ref, 'refs/heads/release/') }}
+        run: |
+          npm run tauri --prefix app -- build --bundles dmg
+          cd target/release/bundle/dmg
+          shasum -a 256 -- *.dmg > SHA256SUMS
+          cat SHA256SUMS
+      - name: Upload the .dmg and its checksum
+        if: ${{ inputs.bundles || startsWith(github.ref, 'refs/heads/release/') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: whosmailing-dmg
+          path: |
+            target/release/bundle/dmg/*.dmg
+            target/release/bundle/dmg/SHA256SUMS
+          retention-days: 3
+          if-no-files-found: error

@@ -1,0 +1,25 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Minimal capability of the main window: the three read-only backend commands, the six account commands, the two app-password commands, the three scan commands and the three Trash move commands, no core, no plugin.",
+  "windows": ["main"],
+  "permissions": [
+    "allow-backend-init",
+    "allow-backend-query-level",
+    "allow-backend-node-detail",
+    "allow-account-list",
+    "allow-account-login-start",
+    "allow-account-login-status",
+    "allow-account-login-cancel",
+    "allow-account-folders",
+    "allow-account-logout",
+    "allow-account-login-app-password",
+    "allow-account-open-app-password-page",
+    "allow-scan-start",
+    "allow-scan-status",
+    "allow-scan-cancel",
+    "allow-trash-plan",
+    "allow-trash-batches",
+    "allow-trash-apply"
+  ]
+}

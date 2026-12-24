@@ -1,0 +1,142 @@
+{
+  "bad_request_detail_shape": {
+    "error": {
+      "code": "badRequest",
+      "details": null,
+      "message": "unknown field `box`, expected `query` or `node` at line 1 column 6"
+    }
+  },
+  "bad_request_limit_fraction": {
+    "error": {
+      "code": "badRequest",
+      "details": null,
+      "message": "invalid type: floating point `1.5`, expected u32 at line 1 column 91"
+    }
+  },
+  "bad_request_limit_negative": {
+    "error": {
+      "code": "badRequest",
+      "details": null,
+      "message": "invalid value: integer `-1`, expected u32 at line 1 column 90"
+    }
+  },
+  "bad_request_limit_string": {
+    "error": {
+      "code": "badRequest",
+      "details": null,
+      "message": "invalid type: string \"many\", expected u32 at line 1 column 94"
+    }
+  },
+  "bad_request_malformed_json": {
+    "error": {
+      "code": "badRequest",
+      "details": null,
+      "message": "EOF while parsing a value at line 1 column 20"
+    }
+  },
+  "bad_request_missing_field": {
+    "error": {
+      "code": "badRequest",
+      "details": null,
+      "message": "missing field `box` at line 1 column 18"
+    }
+  },
+  "bad_request_search_over_256_chars": {
+    "error": {
+      "code": "badRequest",
+      "details": null,
+      "message": "search is longer than 256 characters"
+    }
+  },
+  "bad_request_unknown_axis": {
+    "error": {
+      "code": "badRequest",
+      "details": null,
+      "message": "unknown variant `planet`, expected one of `domain`, `sender`, `message`, `year`, `label`, `subdomain` at line 1 column 68"
+    }
+  },
+  "bad_request_unknown_field": {
+    "error": {
+      "code": "badRequest",
+      "details": null,
+      "message": "unknown field `extra`, expected one of `surface`, `box`, `read`, `sources`, `groupBy`, `path`, `search`, `limit`, `sort`, `descending`, `generation` at line 1 column 38"
+    }
+  },
+  "bad_request_unknown_op": {
+    "error": {
+      "code": "badRequest",
+      "details": null,
+      "message": "unknown op `frobnicate`"
+    }
+  },
+  "error_detail_axis_mismatch": {
+    "error": {
+      "code": "pathAxisMismatch",
+      "details": null,
+      "message": "path step 0: expected axis `domain`, got `sender`"
+    }
+  },
+  "error_detail_unknown_node": {
+    "error": {
+      "code": "unknownKey",
+      "details": null,
+      "message": "unknown key 9999 on axis `domain`"
+    }
+  },
+  "error_duplicate_axis": {
+    "error": {
+      "code": "duplicateAxis",
+      "details": null,
+      "message": "axis `domain` appears more than once in group_by"
+    }
+  },
+  "error_empty_group_by": {
+    "error": {
+      "code": "emptyGroupBy",
+      "details": null,
+      "message": "group_by must contain at least one axis"
+    }
+  },
+  "error_message_not_last": {
+    "error": {
+      "code": "messageNotLast",
+      "details": null,
+      "message": "the message axis must be the last axis of group_by"
+    }
+  },
+  "error_missing_generation": {
+    "error": {
+      "code": "missingGeneration",
+      "details": null,
+      "message": "a message key requires the query generation"
+    }
+  },
+  "error_path_axis_mismatch": {
+    "error": {
+      "code": "pathAxisMismatch",
+      "details": null,
+      "message": "path step 0: expected axis `domain`, got `sender`"
+    }
+  },
+  "error_path_too_deep": {
+    "error": {
+      "code": "pathTooDeep",
+      "details": null,
+      "message": "path is deeper than group_by allows"
+    }
+  },
+  "error_stale_generation": {
+    "error": {
+      "code": "staleGeneration",
+      "details": null,
+      "message": "stale generation: query has 7, model is at 0"
+    }
+  },
+  "error_unknown_key": {
+    "error": {
+      "code": "unknownKey",
+      "details": null,
+      "message": "unknown key 9999 on axis `domain`"
+    }
+  }
+}

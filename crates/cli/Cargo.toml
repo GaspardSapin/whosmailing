@@ -1,0 +1,123 @@
+[package]
+name = "whosmailing-cli"
+description = "WhosMailing command-line interface (binary `whosmailing`): demo data, queries, header debugging, benchmarks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "whosmailing"
+path = "src/main.rs"
+
+[features]
+default = []
+# Test-only: compiles the hidden `--fake-gmail FILE` flag (points the engine at a fake Gmail and a plaintext
+# credential store). Never default, never in a release build (`make check-net`). `FAKE_ENDPOINTS_COMPILED` of
+# `whosmailing-net` is the run-time proof that the flag may be honoured (spec 03 section 9.1).
+fake-endpoints = ["whosmailing-engine/fake-endpoints", "whosmailing-net/fake-endpoints"]
+
+# The black-box suites that drive the fake Gmail need the hidden flag: Cargo builds the binary of an integration
+# test with the features of the command line, so they run under `--features fake-endpoints` and are skipped without.
+[[test]]
+name = "auth_imap"
+required-features = ["fake-endpoints"]
+
+[[test]]
+name = "auth_leaks"
+required-features = ["fake-endpoints"]
+
+# `auth login --app-password-stdin`, `auth status` and `auth logout` of an app-password account against the fake
+# Gmail (spec 09 section 10).
+[[test]]
+name = "app_password_cli"
+required-features = ["fake-endpoints"]
+
+# `whosmailing sync` against the fake Gmail (spec 05 section 10).
+[[test]]
+name = "sync_cli"
+path = "tests/sync/main.rs"
+required-features = ["fake-endpoints"]
+
+# The 1M-message sync benchmark (spec 05 section 13, `make bench-sync`): ignored by default.
+[[test]]
+name = "bench_sync"
+path = "tests/sync/bench.rs"
+required-features = ["fake-endpoints"]
+
+# `whosmailing trash` against the fake Gmail in trash move mode (spec 07 section 10). No test passes `--real-account`.
+[[test]]
+name = "trash_cli"
+path = "tests/trash_cli/main.rs"
+required-features = ["fake-endpoints"]
+
+# The part of `whosmailing trash` that needs no fake (usage errors, the real-account rail, the refusal of
+# `--fake-gmail` in a build without it): no `required-features`, plain `cargo test -p whosmailing-cli` runs it.
+[[test]]
+name = "trash_args"
+path = "tests/trash_cli/args.rs"
+
+[[test]]
+name = "qa_step4"
+required-features = ["fake-endpoints"]
+
+# The 1M-message scan benchmark (spec 04 section 13, `make bench-scan`): ignored by default.
+[[test]]
+name = "bench_scan"
+required-features = ["fake-endpoints"]
+
+# The four old QA round suites (hardening of `demo generate`, `info`, `query`, `detail`, `bench`) live in `tests/rounds/`
+# to keep `tests/` under its file limit. One target per file, the old names: `--test qa_regress` and the others still work.
+[[test]]
+name = "qa_regress"
+path = "tests/rounds/qa_regress.rs"
+
+[[test]]
+name = "qa_round3"
+path = "tests/rounds/qa_round3.rs"
+
+[[test]]
+name = "qa_round4"
+path = "tests/rounds/qa_round4.rs"
+
+[[test]]
+name = "qa_round5"
+path = "tests/rounds/qa_round5.rs"
+
+[dependencies]
+whosmailing-model = { workspace = true, features = ["parallel", "serde"] }
+whosmailing-headers = { workspace = true, features = ["serde"] }
+whosmailing-store = { workspace = true }
+whosmailing-bridge = { workspace = true }
+whosmailing-engine = { workspace = true }
+whosmailing-auth = { workspace = true }
+whosmailing-net = { workspace = true }
+whosmailing-imap = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "time", "signal", "macros"] }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+memory-stats = { workspace = true }
+# The hidden prompt of `auth login --app-password-prompt` (spec 09 D16): no echo, no `unsafe` of our own.
+rpassword = { workspace = true }
+tempfile = { workspace = true }
+
+[dev-dependencies]
+# The sentinel leak test and the black-box suites build the engine side by hand and run the fake Gmail in process.
+whosmailing-engine = { workspace = true, features = ["fake-endpoints"] }
+whosmailing-auth = { workspace = true, features = ["fake-endpoints"] }
+whosmailing-net = { workspace = true, features = ["fake-endpoints"] }
+whosmailing-fake-imap = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "time"] }
+url = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[lints]
+workspace = true

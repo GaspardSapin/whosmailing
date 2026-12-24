@@ -1,0 +1,18 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+
+# Working notes, needed neither to build nor to trust the program: left out of `git archive`, so of the source archive,
+# of the source shipped with the program and of the public repository (`scripts/public/publish_source.py` refuses one).
+/CLAUDE.md export-ignore
+/.claude export-ignore
+/.claudeignore export-ignore
+/AGENCEMENT.md export-ignore
+/docs/DEVELOPMENT.md export-ignore
+/docs/PUBLISHING*.md export-ignore
+/docs/specs export-ignore
+# A mock-up that shows another project.
+/docs/maquette.png export-ignore
+# GitHub shows it instead of the root README.md as the front page of a repository.
+/.github/README.md export-ignore

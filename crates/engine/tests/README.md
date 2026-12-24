@@ -1,0 +1,32 @@
+# `crates/engine/tests`
+
+End-to-end tests of `whosmailing-engine` (spec `docs/specs/03-auth-imap.md` (working notes, not published) section 14, row `engine`),
+all offline: the fake Gmail (OAuth and IMAP over TLS on `127.0.0.1`), a plaintext credential directory (never the
+real keyring), a temporary database and a simulated browser. Every test ends with `assert_read_only` and
+`assert_no_password_login`.
+
+| File | Covers |
+|---|---|
+| `common/mod.rs` | the rig: fake + engine + temp dirs, `simulate_consent`, a failing credential store, small helpers |
+| `login_e2e.rs` | the full login (store row, provider mark, refresh token stored, no access token on disk, fake logs), address normalization, invalid addresses, `authBusy`, re-login overwrites, two accounts, the demo account is not a connected account, denied consent, a wrong `state`, the offline speed target (release); `#[ignore]` 30 s timeout |
+| `rollback.rs` | wrong Google account (nothing saved, grant revoked), keyring failure (grant revoked, no row), store failure (entry deleted, grant revoked), an older entry survives a failed re-login, cancel, unknown OAuth client |
+| `folders.rs` | `folders` and `examine` by id, address, name, role, `INBOX`; unlisted names are never sent; hidden `\All`; hostile names dropped or clipped; hostile counters |
+| `app_password.rs` | step 9: the app-password login without an OAuth client, one attempt after a refusal, six connections, a revocation in the middle of a scan, a sync and an attachments pass, a foreign or missing entry (nothing sent), the method mark, the switch in both ways with a failure at each step, `scanBusy` |
+| `credential_seam_scan.rs` | source scan (I68): only `credentials.rs` builds `ImapCredentials`, asks for a token, invalidates one or reads a stored credential for a connection |
+| `trash/app_password.rs` | a trash move on an app-password account, and a refusal in the middle of one (journal coherent, the rerun finishes) |
+| `tokens_e2e.rs` | expiry and the one retry, no third attempt, a revoked grant (`authRevoked`, entry kept), `token_status` (one refresh, no IMAP; revoked and unreachable), short-lived tokens, a delayed server |
+| `logout.rs` | revoke + delete + keep the row, a second logout, an unreachable Google never blocks local deletion, an already revoked grant, unknown accounts |
+| `scan/` | one test binary, `scan` (`main.rs` declares the modules): the step-4 scan suites and `qa_step4`, see [`scan/README.md`](scan/README.md) |
+| `sync/` | step 5: one test binary, `sync` (`main.rs` declares the modules): the sync suites against the fake with mutations, see [`sync/README.md`](sync/README.md) |
+| `trash/` | step 7 (`README.md` of the folder): one test binary, `trash` (`main.rs` declares the modules): plan, dry run, move, resume, every `UID MOVE` fault and the refusals against the fake with writes on; every test ends with the fake's oracle (`assert_trash_moves_only`, `assert_conservation`, `assert_no_other_write`) or with `assert_read_only` |
+| `attachments/` | step 6: one test binary, `attachments` (`main.rs` declares the modules): the pass against the fake with ground truth (`e2e`, `bisect`, `hostile`, `budget`, `fallbacks`, `rescan`, `resume`, `sync_interplay`); every test ends with `assert_read_only`, `assert_no_password_login`, `assert_no_body_bytes` and the mailbox digest |
+| `attachments/qa_step6.rs` | QA step 6 (21 tests, `--test attachments qa_step6::`, part of `make qa-step6`): a mailbox of only hostile structures recorded row by row with `absent == 0` and every total clamped to the row size (I30), every `StructurePoison` on every response then a rescan equal to the truth, duplicate and out-of-range responses, throttling, drops and unsolicited updates, a `UIDVALIDITY` change mid-pass, rows deleted on the server (`absent`, a sync removes them), window bounds and absurd knobs, no refetch of a scanned island, the 256-oversized cap (the 257th row fails its window; a server that oversizes everything ends the run), the budget stopping a bisection, a refused `--rescan` that keeps every flag, one run at a time (`scanBusy`, logout), cancel and a dropped future at any moment, exact monotonic progress and counters, I27 row by row, 20,000 rows of a rich mix |
+| `qa_step3.rs` | QA step 3: races of the login state machine (cancel after success, racing starts give one winner, timeout clamp 30..900 incl. `Duration::MAX`, elapsed frozen at the end, 25 invalid addresses never reach the network), cancel during the mailbox check (grant revoked, nothing saved), hostile IMAP server during the check (8 faults: grant revoked, nothing saved), the 64/65-account cap (grant revoked after the 65th), a failed re-login through the store, 8 concurrent `folders`, concurrent token expiry, concurrent logouts, hostile `examine` targets (never sent), names with wire metacharacters, NFC vs NFD, duplicate and Noselect roles, counters at their exact limits (50,000,000 / 2^53-1 / `u32::MAX`), faults on `folders` |
+| `qa_step9.rs` | QA step 9 (`make qa-step9`, spec 09 D2, D4, D5, D13, I62 to I69, I74): the app-password method through the engine against the fake Gmail with no OAuth client: the whole journey (login, folders, scan, attachments, sync, logout, login again), every shape of pasted text and what the refusal says, the exact number of authentication attempts after a refusal for every kind of run with 1 and 10 connections (a revocation in the middle of a 10-connection scan: at most one refusal per connection, none afterwards, I66 as amended), what `LoginStatus.replaced` says in both directions and when Google cannot be reached, and a logout that deletes both entries. Fake password constants only (I78) |
+
+```sh
+cargo test -p whosmailing-engine
+cargo test --release -p whosmailing-engine --test scan scan_live::p8 -- --ignored --nocapture   # P8 to P10
+```
+
+`qa_step9.rs` (QA step 9, spec 09 D2, D4, D5, D13, I62 to I69, I74, I78; one binary, `--test qa_step9`): the whole journey with no OAuth client (login, folders, scan, attachments, sync, logout, login again), every shape of pasted text, exact attempt counts after a refusal for each kind of run with 1 and 10 connections and for a refusal at each moment of a 10-connection scan, the same address in other shapes, two accounts with two methods, a login during a scan, two logins at once, a cancel at seven moments of the login, the sentinel in every file and `Debug` text on success and on five failures, a read-only database (Windows), an account of 0.9.1 (no method mark). One `#[ignore]` defect (QA-S9-2).

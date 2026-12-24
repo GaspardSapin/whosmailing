@@ -1,0 +1,126 @@
+{
+  "bench": "scan",
+  "command": "make bench-scan",
+  "connections": 8,
+  "date": "2026-12-08",
+  "durationMs": 2472,
+  "durationMsMax": 2659,
+  "durationMsMin": 2404,
+  "fake": "separate process, GenMode::Fast, loopback TLS, ByeTooMany over 15",
+  "machine": {
+    "arch": "x86_64",
+    "logicalCpus": 16,
+    "os": "windows",
+    "processor": "a Windows 11 x86-64 PC, 8 cores / 16 threads"
+  },
+  "mbPerSec": 148.85,
+  "messages": 1000000,
+  "missedGates": [],
+  "msgsPerSec": 404531.0,
+  "p10": {
+    "quietMs": 2854.0,
+    "quietRunsMs": [
+      2854.0,
+      2813.0,
+      2987.0
+    ],
+    "runs": 3,
+    "slowdownPct": 0.2,
+    "withQueriesMs": 2859.0,
+    "withQueriesRunsMs": [
+      2859.0,
+      2862.0,
+      2793.0
+    ]
+  },
+  "p11": {
+    "cancelledAtMessages": 516870,
+    "chunksFetchedTwice": 0.0,
+    "connections": 8,
+    "firstChunkAfterStartMs": 15.0,
+    "resumeStartSequenceMs": 327.0
+  },
+  "p6": [
+    {
+      "bytesDownloaded": 367942191,
+      "connections": 1,
+      "durationMs": 4093,
+      "mbPerSec": 89.9,
+      "msgsPerSec": 244320.0,
+      "peakRssBytes": 81985536,
+      "wallMs": 4112
+    },
+    {
+      "bytesDownloaded": 367945800,
+      "connections": 4,
+      "durationMs": 2500,
+      "mbPerSec": 147.18,
+      "msgsPerSec": 400000.0,
+      "peakRssBytes": 83611648,
+      "wallMs": 2522
+    }
+  ],
+  "p8": {
+    "firstChunkAfterStartMs": 17.0,
+    "startSequenceMs": 27.0
+  },
+  "p9": {
+    "loop2Hz": {
+      "maxMs": 1.6,
+      "p50Ms": 0.5,
+      "p95Ms": 1.6,
+      "queries": 18
+    },
+    "shapes": "domain level limit 200; search \"mail\"; unread only (in turn)",
+    "stressEvery10ms": {
+      "maxMs": 19.4,
+      "p50Ms": 0.5,
+      "p95Ms": 1.1,
+      "queries": 262,
+      "scanMs": 2914.0
+    }
+  },
+  "peakRssBytes": 89186304,
+  "queryP95Ms": 1.6,
+  "runs": [
+    {
+      "bytesDownloaded": 367950612,
+      "connections": 8,
+      "durationMs": 2472,
+      "mbPerSec": 148.85,
+      "msgsPerSec": 404531.0,
+      "peakRssBytes": 89055232,
+      "wallMs": 2493
+    },
+    {
+      "bytesDownloaded": 367950612,
+      "connections": 8,
+      "durationMs": 2404,
+      "mbPerSec": 153.06,
+      "msgsPerSec": 415973.0,
+      "peakRssBytes": 89120768,
+      "wallMs": 2425
+    },
+    {
+      "bytesDownloaded": 367950612,
+      "connections": 8,
+      "durationMs": 2659,
+      "mbPerSec": 138.38,
+      "msgsPerSec": 376081.0,
+      "peakRssBytes": 89186304,
+      "wallMs": 2679
+    }
+  ],
+  "spec": "docs/specs/04-scan.md section 13",
+  "targets": {
+    "p10_le_10pct": true,
+    "p11_le_1_5s": true,
+    "p11_refetch_le_connections": true,
+    "p5_gate_le_60s": true,
+    "p5_le_30s": true,
+    "p7_lt_150mb": true,
+    "p8_first_chunk_le_2s": true,
+    "p9_gate_le_400ms": true,
+    "p9_p95_le_200ms": true
+  }
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-backend-node-detail"
+description = "Enables the backend_node_detail command without any pre-configured scope."
+commands.allow = ["backend_node_detail"]
+
+[[permission]]
+identifier = "deny-backend-node-detail"
+description = "Denies the backend_node_detail command without any pre-configured scope."
+commands.deny = ["backend_node_detail"]

@@ -1,0 +1,65 @@
+.section {
+  padding: 0 12px;
+}
+
+.label {
+  padding: 0 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.track {
+  display: flex;
+  gap: 0;
+  height: 33px;
+  padding: 2px;
+  border-radius: var(--radius-track);
+  background: var(--bg-raised);
+}
+
+.segment {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: var(--radius-segment);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.segment:hover {
+  color: var(--text);
+}
+
+.active {
+  background: var(--bg-panel);
+  color: var(--text);
+}
+
+.compactWrap {
+  display: inline-flex;
+}
+
+.compactTrack {
+  display: inline-flex;
+  height: 32px;
+  padding: 2px;
+  border-radius: var(--radius-segment);
+  background: var(--bg-raised);
+}
+
+.compactSegment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  border-radius: 6px;
+  color: var(--text-muted);
+}
+
+.compactSegment.active {
+  background: var(--bg-panel);
+  color: var(--text);
+}

@@ -1,0 +1,8 @@
+# Not formatted by Prettier: build output, generated code, lockfile, the Rust shell, prose.
+node_modules
+dist
+wasm-pkg
+src-tauri
+src/backend/generated
+package-lock.json
+*.md

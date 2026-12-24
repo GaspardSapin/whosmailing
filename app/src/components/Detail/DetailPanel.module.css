@@ -1,0 +1,33 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 18px 14px 12px 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.content {
+  transition: opacity 120ms;
+}
+
+.stale {
+  opacity: 0.5;
+}
+
+.empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.footer {
+  flex: none;
+  padding: 10px 14px 10px 20px;
+}

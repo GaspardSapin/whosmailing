@@ -1,0 +1,362 @@
+{
+  "b10": {
+    "bytesDownloaded": 452625800,
+    "bytesPerMessage": 453.0,
+    "parts": 680092,
+    "range": [
+      350.0,
+      550.0
+    ],
+    "runningEstimate": "not measured here (internal to the engine's budget)",
+    "withAttachments": 283031
+  },
+  "b11": {
+    "loadedModel": {
+      "startMs": 827.1,
+      "totalMs": 1188.6
+    },
+    "note": "startMs includes the control connection (TLS, XOAUTH2, EXAMINE) on loopback, so it bounds the local work from above",
+    "reusedModel": {
+      "startMs": 513.9,
+      "totalMs": 904.6
+    },
+    "storeCosts1M": {
+      "loadModelMs": 335.0,
+      "note": "a reused-model up-to-date pass still opens the store at its start and read-only at its end (cache fingerprint); each open runs the open-time validation of SECURITY.md",
+      "openExistingMs": 232.0,
+      "openReadOnlyMs": 243.0
+    },
+    "targetMs": 100.0
+  },
+  "b12": {
+    "modelMs": 0.1,
+    "rescanEndToEnd": {
+      "attachments": {
+        "absent": 0,
+        "complete": true,
+        "oversized": 0,
+        "parts": 680092,
+        "rescan": true,
+        "rowsDone": 1000000,
+        "rowsTotal": 1000000,
+        "unreadable": 0,
+        "upToDate": false,
+        "windowsFailed": 0,
+        "windowsSplit": 0,
+        "withAttachments": 283031
+      },
+      "bytesDownloaded": 452625800,
+      "durationMs": 5139,
+      "peakRssBytes": 123797504,
+      "wallMs": 5166
+    },
+    "rowsReset": 1000000,
+    "storeMs": 685.0,
+    "targetMs": 6000.0,
+    "totalMs": 685.0
+  },
+  "b13": {
+    "cleanPass": {
+      "bytesDownloaded": 4446195,
+      "fakeBytes": 4437356,
+      "requests": 10
+    },
+    "messages": 10000,
+    "oneUid": {
+      "attachments": {
+        "absent": 0,
+        "complete": true,
+        "oversized": 1,
+        "parts": 6505,
+        "rescan": false,
+        "rowsDone": 10000,
+        "rowsTotal": 10000,
+        "unreadable": 1,
+        "upToDate": false,
+        "windowsFailed": 0,
+        "windowsSplit": 10,
+        "withAttachments": 2811
+      },
+      "extraBytesDownloaded": 13758060,
+      "extraBytesWrittenByFake": 11470514,
+      "maxExtraBytes": 16777216,
+      "maxRequests": 21,
+      "requestsInWindow": 21,
+      "requestsTotal": 30,
+      "windowRows": 1000
+    },
+    "spread": {
+      "attachments": {
+        "absent": 0,
+        "complete": true,
+        "oversized": 8,
+        "parts": 6504,
+        "rescan": false,
+        "rowsDone": 10000,
+        "rowsTotal": 10000,
+        "unreadable": 8,
+        "upToDate": false,
+        "windowsFailed": 0,
+        "windowsSplit": 80,
+        "withAttachments": 2810
+      },
+      "extraBytesDownloaded": 114448852,
+      "oversizedUids": 8,
+      "requestsTotal": 170,
+      "windows": [
+        {
+          "bound": 21,
+          "oversized": 1,
+          "requests": 21,
+          "rows": 1000
+        },
+        {
+          "bound": 21,
+          "oversized": 1,
+          "requests": 21,
+          "rows": 1000
+        },
+        {
+          "bound": 21,
+          "oversized": 1,
+          "requests": 21,
+          "rows": 1000
+        },
+        {
+          "bound": 21,
+          "oversized": 1,
+          "requests": 21,
+          "rows": 1000
+        },
+        {
+          "bound": 21,
+          "oversized": 1,
+          "requests": 21,
+          "rows": 1000
+        },
+        {
+          "bound": 21,
+          "oversized": 1,
+          "requests": 21,
+          "rows": 1000
+        },
+        {
+          "bound": 21,
+          "oversized": 1,
+          "requests": 21,
+          "rows": 1000
+        },
+        {
+          "bound": 21,
+          "oversized": 1,
+          "requests": 21,
+          "rows": 1000
+        }
+      ]
+    },
+    "windowRows": 1000
+  },
+  "b5": {
+    "gateRowsPerSec": 60000.0,
+    "how": "loaded 1M model, 1,000-row windows, Model::try_set_attachments + Store::persist_updates, 20 % of rows with a summary",
+    "ms": 539.0,
+    "rows": 200000,
+    "rowsPerSec": 371101.0,
+    "targetRowsPerSec": 100000.0
+  },
+  "b6": {
+    "gateMs": 60000,
+    "maxMs": 4034,
+    "medianMs": 4028,
+    "minMs": 3866,
+    "rowsPerSec": 248262.0,
+    "runs": [
+      {
+        "attachments": {
+          "absent": 0,
+          "complete": true,
+          "oversized": 0,
+          "parts": 680092,
+          "rescan": false,
+          "rowsDone": 1000000,
+          "rowsTotal": 1000000,
+          "unreadable": 0,
+          "upToDate": false,
+          "windowsFailed": 0,
+          "windowsSplit": 0,
+          "withAttachments": 283031
+        },
+        "bytesDownloaded": 452625800,
+        "durationMs": 4034,
+        "peakRssBytes": 98410496,
+        "wallMs": 4063
+      },
+      {
+        "attachments": {
+          "absent": 0,
+          "complete": true,
+          "oversized": 0,
+          "parts": 680092,
+          "rescan": false,
+          "rowsDone": 1000000,
+          "rowsTotal": 1000000,
+          "unreadable": 0,
+          "upToDate": false,
+          "windowsFailed": 0,
+          "windowsSplit": 0,
+          "withAttachments": 283031
+        },
+        "bytesDownloaded": 452625800,
+        "durationMs": 3866,
+        "peakRssBytes": 99180544,
+        "wallMs": 3891
+      },
+      {
+        "attachments": {
+          "absent": 0,
+          "complete": true,
+          "oversized": 0,
+          "parts": 680092,
+          "rescan": false,
+          "rowsDone": 1000000,
+          "rowsTotal": 1000000,
+          "unreadable": 0,
+          "upToDate": false,
+          "windowsFailed": 0,
+          "windowsSplit": 0,
+          "withAttachments": 283031
+        },
+        "bytesDownloaded": 452625800,
+        "durationMs": 4028,
+        "peakRssBytes": 99487744,
+        "wallMs": 4052
+      }
+    ],
+    "targetMs": 30000
+  },
+  "b7": {
+    "cancelledAtRows": 514000,
+    "connections": 6,
+    "firstWindowAfterStartMs": 27.0,
+    "resumeStartSequenceMs": 715.0,
+    "targetMs": 1500.0,
+    "windowsFetchedTwice": 0.0
+  },
+  "b8": {
+    "gateBytes": 150000000,
+    "peakRssBytes": 99487744
+  },
+  "b9": {
+    "loop2Hz": {
+      "maxMs": 15.4,
+      "p50Ms": 1.4,
+      "p95Ms": 6.2,
+      "queries": 21
+    },
+    "quietMs": 3987.0,
+    "quietRunsMs": [
+      4512.0,
+      3970.0,
+      3987.0
+    ],
+    "shapes": "domain level limit 200; search \"mail\"; unread only (in turn)",
+    "slowdownPct": 1.1,
+    "stressEvery10ms": {
+      "maxMs": 3.9,
+      "p50Ms": 1.0,
+      "p95Ms": 1.9,
+      "passMs": 4252.0,
+      "queries": 320
+    },
+    "withQueriesMs": 4030.0,
+    "withQueriesRunsMs": [
+      4046.0,
+      4030.0,
+      4030.0
+    ]
+  },
+  "bench": "attachments",
+  "command": "make bench-attachments",
+  "connections": 6,
+  "date": "2026-12-14",
+  "fake": "separate process, GenMode::Fast (pool of 8,192), --attach-percent 20, no hostile structure, loopback TLS, ByeTooMany over 15",
+  "killAndRerun": {
+    "exact": true,
+    "killedAfterMs": 2026,
+    "killedMidPass": true,
+    "rerun": {
+      "attachments": {
+        "absent": 0,
+        "complete": true,
+        "oversized": 0,
+        "parts": 365538,
+        "rescan": false,
+        "rowsDone": 536000,
+        "rowsTotal": 536000,
+        "unreadable": 0,
+        "upToDate": false,
+        "windowsFailed": 0,
+        "windowsSplit": 0,
+        "withAttachments": 152357
+      },
+      "bytesDownloaded": 242777216,
+      "durationMs": 2699,
+      "peakRssBytes": 96403456,
+      "wallMs": 2720
+    },
+    "scannedAfterRerun": 1000000,
+    "scannedAtKill": 464000
+  },
+  "machine": {
+    "arch": "x86_64",
+    "logicalCpus": 16,
+    "os": "windows",
+    "processor": "a Windows 11 x86-64 PC, 8 cores / 16 threads"
+  },
+  "messages": 1000000,
+  "missedGates": [],
+  "model": "loaded from the database at every CLI run (a second process after the scan)",
+  "notMeasuredHere": {
+    "b1": "cargo bench -p mailscan-imap --bench fetch (structure_1m)",
+    "b2": "cargo bench -p mailscan-imap --bench fetch (structure_hostile) and its release test",
+    "b3": "summarize is crate-private and crates/engine has no bench target yet",
+    "b4": "unscanned_uids and plan_windows are crate-private and crates/engine has no bench target yet"
+  },
+  "spec": "docs/specs/06-attachments.md section 14",
+  "targets": {
+    "b10_350_to_550_b": true,
+    "b11_le_100ms": false,
+    "b12_le_6s": true,
+    "b5_gate_ge_60k_rows_per_sec": true,
+    "b5_ge_100k_rows_per_sec": true,
+    "b6_gate_le_60s": true,
+    "b6_le_30s": true,
+    "b7_le_1_5s": true,
+    "b7_refetch_le_connections": true,
+    "b8_lt_150mb": true,
+    "b9_gate_le_400ms": true,
+    "b9_p95_le_200ms": true,
+    "b9_slowdown_le_10pct": true
+  },
+  "templateScanMs": 2883,
+  "upToDateRerun": {
+    "attachments": {
+      "absent": 0,
+      "complete": true,
+      "oversized": 0,
+      "parts": 0,
+      "rescan": false,
+      "rowsDone": 0,
+      "rowsTotal": 0,
+      "unreadable": 0,
+      "upToDate": true,
+      "windowsFailed": 0,
+      "windowsSplit": 0,
+      "withAttachments": 0
+    },
+    "bytesDownloaded": 1663,
+    "durationMs": 1414,
+    "peakRssBytes": 92438528,
+    "wallMs": 1438
+  }
+}

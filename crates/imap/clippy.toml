@@ -1,0 +1,43 @@
+# Read-only enforcement, layer 2 of 4 (spec 03-auth-imap.md section 6.3, invariant I4).
+# `make lint` runs clippy with `-D warnings`, so any use of these methods fails the build.
+# `src/raw.rs` is the one file with `#[allow(clippy::disallowed_methods)]`: one constant command,
+# `ENABLE CONDSTORE`. Step 7 (spec 07 section 6.1, contradiction 1) adds no entry and no exception: `src/trash/`
+# sends its two write lines by writing the guarded stream, so every method below stays banned in the whole crate.
+#
+# Names that exist in async-imap 0.12.0: `Session` holds every command method; `Client` only `login` and
+# `login_with_capabilities` among the forbidden ones; `Connection::run_command_and_check_ok` is public too.
+disallowed-methods = [
+    # Session: the raw command runners
+    { path = "async_imap::Session::run_command", reason = "raw command: only ReadOnlyCommand may produce command text" },
+    { path = "async_imap::Session::run_command_and_check_ok", reason = "raw command: only src/raw.rs (ENABLE CONDSTORE) may call it" },
+    { path = "async_imap::Session::run_command_untagged", reason = "raw command: forbidden" },
+    # Session: SELECT and everything that writes
+    { path = "async_imap::Session::select", reason = "SELECT opens a mailbox read-write: use EXAMINE (never: the Trash move writes its one SELECT through trash/command.rs)" },
+    { path = "async_imap::Session::select_condstore", reason = "SELECT opens a mailbox read-write: use EXAMINE (never: the Trash move writes its one SELECT through trash/command.rs)" },
+    { path = "async_imap::Session::store", reason = "write command (STORE)" },
+    { path = "async_imap::Session::uid_store", reason = "write command (UID STORE)" },
+    { path = "async_imap::Session::expunge", reason = "write command (EXPUNGE)" },
+    { path = "async_imap::Session::uid_expunge", reason = "write command (UID EXPUNGE)" },
+    { path = "async_imap::Session::copy", reason = "write command (COPY)" },
+    { path = "async_imap::Session::uid_copy", reason = "write command (UID COPY)" },
+    { path = "async_imap::Session::mv", reason = "write command (MOVE): never, the Trash move writes through trash/command.rs" },
+    { path = "async_imap::Session::uid_mv", reason = "write command (UID MOVE): never, the Trash move writes through trash/command.rs" },
+    { path = "async_imap::Session::create", reason = "write command (CREATE)" },
+    { path = "async_imap::Session::delete", reason = "write command (DELETE)" },
+    { path = "async_imap::Session::rename", reason = "write command (RENAME)" },
+    { path = "async_imap::Session::subscribe", reason = "write command (SUBSCRIBE)" },
+    { path = "async_imap::Session::unsubscribe", reason = "write command (UNSUBSCRIBE)" },
+    { path = "async_imap::Session::append", reason = "write command (APPEND)" },
+    { path = "async_imap::Session::close", reason = "CLOSE expunges silently on a read-write mailbox" },
+    { path = "async_imap::Session::idle", reason = "IDLE is not allowed by the write guard" },
+    # Session: the read commands of the scan are ours (spec 04 invariant I10): `fetch/` is the one FETCH path
+    { path = "async_imap::Session::fetch", reason = "FETCH goes through ReadOnlySession::uid_fetch_headers, uid_fetch_changes (fetch/changes.rs) or uid_fetch_structure (fetch/structure.rs); spec 04 I10, spec 05 I17, spec 06 I24" },
+    { path = "async_imap::Session::uid_fetch", reason = "FETCH goes through ReadOnlySession::uid_fetch_headers, uid_fetch_changes (fetch/changes.rs) or uid_fetch_structure (fetch/structure.rs); spec 04 I10, spec 05 I17, spec 06 I24" },
+    { path = "async_imap::Session::search", reason = "SEARCH goes through ReadOnlySession::uid_search_range (fetch/search.rs, spec 05 I17)" },
+    { path = "async_imap::Session::uid_search", reason = "UID SEARCH goes through ReadOnlySession::uid_search_range (fetch/search.rs, spec 05 I17)" },
+    # Client: plain LOGIN (password sign-in is AUTHENTICATE PLAIN through the app-password path, spec 09)
+    { path = "async_imap::Client::login", reason = "plain LOGIN is never used: password sign-in is AUTHENTICATE PLAIN through the app-password path" },
+    { path = "async_imap::Client::login_with_capabilities", reason = "plain LOGIN is never used: password sign-in is AUTHENTICATE PLAIN through the app-password path" },
+    # Connection: the raw runner reachable through its own public method
+    { path = "async_imap::Connection::run_command_and_check_ok", reason = "raw command: forbidden" },
+]

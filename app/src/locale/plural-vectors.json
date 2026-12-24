@@ -1,0 +1,16 @@
+[
+  { "language": "fr", "n": 0, "category": "one" },
+  { "language": "fr", "n": 1, "category": "one" },
+  { "language": "fr", "n": 2, "category": "other" },
+  { "language": "fr", "n": 11, "category": "other" },
+  { "language": "fr", "n": 21, "category": "other" },
+  { "language": "fr", "n": 100, "category": "other" },
+  { "language": "fr", "n": 1000000, "category": "other" },
+  { "language": "en", "n": 0, "category": "other" },
+  { "language": "en", "n": 1, "category": "one" },
+  { "language": "en", "n": 2, "category": "other" },
+  { "language": "en", "n": 11, "category": "other" },
+  { "language": "en", "n": 21, "category": "other" },
+  { "language": "en", "n": 100, "category": "other" },
+  { "language": "en", "n": 1000000, "category": "other" }
+]

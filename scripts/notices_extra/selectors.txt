@@ -1,0 +1,7 @@
+selectors is licensed under the Mozilla Public License, version 2.0 (SPDX: MPL-2.0).
+Copyright The Servo Project Developers. The package ships no license file.
+
+WhosMailing uses selectors unmodified. Its source code is available from
+https://github.com/servo/stylo and from crates.io (package "selectors"). The full text of the
+Mozilla Public License Version 2.0 is reproduced in this file under the license text that begins
+"Mozilla Public License Version 2.0", and is also available at https://mozilla.org/MPL/2.0/.

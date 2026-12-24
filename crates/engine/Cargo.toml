@@ -1,0 +1,47 @@
+[package]
+name = "whosmailing-engine"
+description = "WhosMailing engine: account login state machine, folders, examine, logout; the one orchestration shared by the CLI and the desktop shell"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+default = []
+# Test-only: `FakeConnection` and `EngineConfig::fake` point the engine at the fake Gmail. Never default, never
+# enabled through a normal dependency of the release CLI or shell (`make check-net`).
+fake-endpoints = [
+    "whosmailing-net/fake-endpoints",
+    "whosmailing-auth/fake-endpoints",
+    "dep:serde",
+    "dep:serde_json",
+]
+
+[dependencies]
+whosmailing-net = { workspace = true }
+whosmailing-auth = { workspace = true }
+whosmailing-imap = { workspace = true }
+whosmailing-store = { workspace = true }
+whosmailing-bridge = { workspace = true }
+whosmailing-model = { workspace = true }
+whosmailing-headers = { workspace = true }
+tokio = { workspace = true, features = ["rt", "sync", "time", "macros"] }
+tokio-util = { workspace = true }
+url = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+
+[dev-dependencies]
+# The crate's own test feature, so that `cargo test -p whosmailing-engine` really runs the fake-endpoints tests.
+whosmailing-engine = { path = ".", features = ["fake-endpoints"] }
+whosmailing-fake-imap = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time"] }
+tempfile = { workspace = true }
+proptest = { workspace = true }
+# Tests only: a second SQLite connection that holds the write lock (spec 04 invariant I13) or forges a row.
+rusqlite = { workspace = true }
+
+[lints]
+workspace = true

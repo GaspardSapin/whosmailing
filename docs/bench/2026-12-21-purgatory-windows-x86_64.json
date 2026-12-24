@@ -1,0 +1,522 @@
+{
+  "b1": {
+    "enginePlanLoadedModelMs": 1002.0,
+    "enginePlanNote": "Engine::purgatory_plan end to end: Store::open_existing (open-time validation), fingerprint, select, freeze, create_purgatory_plan, digest; the loaded figure includes load_model",
+    "enginePlanReusedModelMs": 685.0,
+    "gateMs": 300.0,
+    "how": "loaded 1M model: Model::select_rows + node_detail + one walk with the D10 protections and a ten-row heap (the work of freeze, which is crate-private; crates/engine has no bench target); median of 5; its count equals the engine's plan",
+    "medianMs": 7.0,
+    "selectRowsMs": 1.2,
+    "targetMs": 150.0
+  },
+  "b10": {
+    "note": "Engine::purgatory_plan of a one-message node on a reused model: includes Store::open_existing with its open-time validation (SECURITY.md), the fingerprint read and create_purgatory_plan, which cancels the account's earlier draft (planMs: after the draft of the planned node; planAfterOneMessageDraftMs: after a one-item draft)",
+    "planAfterOneMessageDraftMs": 532.1,
+    "planMs": 641.3,
+    "storeOpenExistingMs": 283.0,
+    "storeOpenReadOnlyMs": 307.0,
+    "targetMs": 50.0
+  },
+  "b11": {
+    "cliDryRunMs": 1289.0,
+    "fake": {
+      "largestSet": 0,
+      "movedUids": 0,
+      "moves": 0,
+      "selects": 0,
+      "trash": 0
+    },
+    "how": "mailscan purgatory apply --json without a code (new process, model loaded); the fake of this phase ends with assert_read_only",
+    "noSelectNoMove": true,
+    "targetMs": 4500.0
+  },
+  "b12": {
+    "itemsReadMs": 32.8,
+    "storeDigestMs": 35.8,
+    "targetMs": 60.0,
+    "vectorDigestMs": 3.2
+  },
+  "b2": {
+    "createPlanMs": 331.0,
+    "digestMs": 43.6,
+    "digestTargetMs": 60.0,
+    "gateMs": 2000.0,
+    "targetMs": 1000.0,
+    "totalMs": 375.0
+  },
+  "b4": {
+    "dryRunInProcess": {
+      "bytesDownloaded": 18042309,
+      "startMs": 1107.0,
+      "totalMs": 1345.0,
+      "verificationAndReportMs": 238.0
+    },
+    "firstVerificationMs": 227.0,
+    "gateMs": 8000.0,
+    "note": "firstVerificationMs: start returned to the confirmer's question (includes the UID index build of sent_among); secondVerificationAndCommitMs: the question to the first moving stage (the second verification, the database digest, the batch state and the classes)",
+    "secondVerificationAndCommitMs": 236.0,
+    "targetMs": 4000.0
+  },
+  "b5": {
+    "cliMedianMs": 2932.0,
+    "cliRuns": [
+      {
+        "bytesDownloaded": 38578442,
+        "durationMs": 2932,
+        "fake": {
+          "largestSet": 500,
+          "movedUids": 98541,
+          "moves": 198,
+          "selects": 1,
+          "trash": 98541
+        },
+        "peakRssBytes": 92413952,
+        "status": {
+          "batchId": 4,
+          "dryRun": false,
+          "failed": 0,
+          "gone": 0,
+          "itemsTotal": 98541,
+          "moved": 98541,
+          "movesSent": 198,
+          "outcome": {
+            "batchId": 4,
+            "failed": 0,
+            "gone": 0,
+            "moved": 98541,
+            "movedAt": 1797814099,
+            "movedBytes": 97126849790,
+            "protected": 0,
+            "state": "done"
+          },
+          "protected": 0,
+          "reconnects": 0,
+          "stage": "moving",
+          "verified": 98541
+        },
+        "summary": {
+          "batchId": 4,
+          "failed": 0,
+          "gone": 0,
+          "moved": 98541,
+          "movedAt": 1797814099,
+          "movedBytes": 97126849790,
+          "protected": 0,
+          "state": "done"
+        }
+      }
+    ],
+    "gateMs": 48000.0,
+    "inProcess": {
+      "bytesDownloaded": 38578442,
+      "confirmer": "ScriptedConfirmer::always_confirming, instant",
+      "fake": {
+        "largestSet": 500,
+        "movedUids": 98541,
+        "moves": 198,
+        "selects": 1,
+        "trash": 98541
+      },
+      "firstVerificationMs": 227.0,
+      "movesObservationsRemovalsMs": 1849.0,
+      "secondVerificationAndCommitMs": 236.0,
+      "startMs": 1149.0,
+      "summary": {
+        "failed": 0,
+        "gone": 0,
+        "moved": 98541,
+        "movedBytes": 97126849790,
+        "protected": 0
+      },
+      "totalMs": 3452.0
+    },
+    "targetMs": 24000.0
+  },
+  "b6": {
+    "compactionMaxMs": 16.2,
+    "compactions": 2,
+    "gateMs": 5000.0,
+    "holdTargetMs": 20.0,
+    "how": "the steps of record_moved through the public API on a copy of the planned 1M database: per 500-UID slice Store::purgatory_apply_moved, then tombstones and the 5 % compaction rule timed as the write-lock hold",
+    "modelMs": 94.0,
+    "rows": 98541,
+    "rowsDeleted": 98541,
+    "slices": 198,
+    "storeMs": 961.0,
+    "targetMs": 2500.0,
+    "totalMs": 1055.0,
+    "uidIndexBuildMs": 0.9,
+    "writeLockHoldMaxMs": 16.5,
+    "writeLockHoldP95Ms": 0.6
+  },
+  "b7": {
+    "gateBytes": 150000000,
+    "how": "peakRssBytes of mailscan purgatory apply --confirm (CliConfirm answers at once, so no time is spent waiting for a window)",
+    "peakRssBytes": 92413952
+  },
+  "b8": {
+    "gateMs": 400.0,
+    "loop": "query_level every 10 ms during the in-process move: domain level limit 200; search \"mail\"; unread only (in turn)",
+    "maxMs": 11.9,
+    "p50Ms": 1.0,
+    "p95Ms": 2.2,
+    "queries": 200,
+    "targetMs": 200.0
+  },
+  "b9": {
+    "atMostOneSliceResent": true,
+    "failedAtKill": 0,
+    "fake": {
+      "largestSet": 500,
+      "movedUids": 98541,
+      "moves": 198,
+      "selects": 2,
+      "trash": 98541
+    },
+    "firstMoveAfterStartMs": 316.0,
+    "gateMs": 6000.0,
+    "how": "mailscan purgatory apply --confirm killed at 70 % of the CLI move's duration (or once its progress said half the batch moved); a new engine (fresh model load, as a new process) resumes: purgatory_apply call to the first moving stage, which includes observing the sending slice and the two verifications of what is left; process start-up itself is not counted",
+    "killedAfterMs": 2052,
+    "killedAtMovedEvent": 0,
+    "movedAtKill": 49500,
+    "queuedAtKill": 48541,
+    "resumeStartMs": 962.0,
+    "resumeTotalMs": 2466.0,
+    "sendingAtKill": 500,
+    "targetMs": 3000.0,
+    "totalToFirstMoveMs": 1279.0
+  },
+  "bench": "purgatory",
+  "command": "make bench-purgatory",
+  "date": "2026-12-21",
+  "fake": "separate process, GenMode::Fast (pool of 8,192), purgatory mode on, loopback TLS, ByeTooMany over 15; a new process (same seed) for every real move",
+  "machine": {
+    "arch": "x86_64",
+    "logicalCpus": 16,
+    "os": "windows",
+    "processor": "a Windows 11 x86-64 PC, 8 cores / 16 threads"
+  },
+  "messages": 1000000,
+  "missedGates": [],
+  "node": {
+    "candidates": [
+      {
+        "eligible": 635791,
+        "groupBy": "Label",
+        "label": "Inbox",
+        "read": "All",
+        "rows": 671312
+      },
+      {
+        "eligible": 107483,
+        "groupBy": "Label",
+        "label": "Électricité & Gaz",
+        "read": "All",
+        "rows": 124384
+      },
+      {
+        "eligible": 107947,
+        "groupBy": "Label",
+        "label": "Humour/😀",
+        "read": "All",
+        "rows": 127538
+      },
+      {
+        "eligible": 106382,
+        "groupBy": "Label",
+        "label": "Factures",
+        "read": "All",
+        "rows": 125380
+      },
+      {
+        "eligible": 106310,
+        "groupBy": "Label",
+        "label": "Projets/2026",
+        "read": "All",
+        "rows": 125206
+      },
+      {
+        "eligible": 103225,
+        "groupBy": "Label",
+        "label": "Banque",
+        "read": "All",
+        "rows": 122923
+      },
+      {
+        "eligible": 102968,
+        "groupBy": "Label",
+        "label": "日本語",
+        "read": "All",
+        "rows": 122198
+      },
+      {
+        "eligible": 102454,
+        "groupBy": "Label",
+        "label": "Famille",
+        "read": "All",
+        "rows": 122159
+      },
+      {
+        "eligible": 104542,
+        "groupBy": "Label",
+        "label": "Reçus",
+        "read": "All",
+        "rows": 123092
+      },
+      {
+        "eligible": 105255,
+        "groupBy": "Label",
+        "label": "Bons plans",
+        "read": "All",
+        "rows": 124495
+      },
+      {
+        "eligible": 103194,
+        "groupBy": "Label",
+        "label": "Voyages/Japon",
+        "read": "All",
+        "rows": 121400
+      },
+      {
+        "eligible": 102280,
+        "groupBy": "Label",
+        "label": "Newsletters",
+        "read": "All",
+        "rows": 121905
+      },
+      {
+        "eligible": 98119,
+        "groupBy": "Label",
+        "label": "Work",
+        "read": "All",
+        "rows": 117281
+      },
+      {
+        "eligible": 55563,
+        "groupBy": "Label",
+        "label": "",
+        "read": "All",
+        "rows": 85345
+      },
+      {
+        "eligible": 146483,
+        "groupBy": "Year",
+        "label": "2025",
+        "read": "All",
+        "rows": 173038
+      },
+      {
+        "eligible": 143051,
+        "groupBy": "Year",
+        "label": "2023",
+        "read": "All",
+        "rows": 168668
+      },
+      {
+        "eligible": 143666,
+        "groupBy": "Year",
+        "label": "2022",
+        "read": "All",
+        "rows": 169367
+      },
+      {
+        "eligible": 136489,
+        "groupBy": "Year",
+        "label": "2024",
+        "read": "All",
+        "rows": 162736
+      },
+      {
+        "eligible": 137556,
+        "groupBy": "Year",
+        "label": "2020",
+        "read": "All",
+        "rows": 164911
+      },
+      {
+        "eligible": 137355,
+        "groupBy": "Year",
+        "label": "2021",
+        "read": "All",
+        "rows": 161280
+      },
+      {
+        "eligible": 572094,
+        "groupBy": "Label",
+        "label": "Inbox",
+        "read": "Read",
+        "rows": 603668
+      },
+      {
+        "eligible": 98276,
+        "groupBy": "Label",
+        "label": "Factures",
+        "read": "Read",
+        "rows": 116271
+      },
+      {
+        "eligible": 98541,
+        "groupBy": "Label",
+        "label": "Électricité & Gaz",
+        "read": "Read",
+        "rows": 114947
+      },
+      {
+        "eligible": 97829,
+        "groupBy": "Label",
+        "label": "Humour/😀",
+        "read": "Read",
+        "rows": 116950
+      },
+      {
+        "eligible": 93388,
+        "groupBy": "Label",
+        "label": "日本語",
+        "read": "Read",
+        "rows": 112491
+      },
+      {
+        "eligible": 94856,
+        "groupBy": "Label",
+        "label": "Voyages/Japon",
+        "read": "Read",
+        "rows": 112438
+      },
+      {
+        "eligible": 93091,
+        "groupBy": "Label",
+        "label": "Famille",
+        "read": "Read",
+        "rows": 112426
+      },
+      {
+        "eligible": 93856,
+        "groupBy": "Label",
+        "label": "Bons plans",
+        "read": "Read",
+        "rows": 112987
+      },
+      {
+        "eligible": 91844,
+        "groupBy": "Label",
+        "label": "Banque",
+        "read": "Read",
+        "rows": 111041
+      },
+      {
+        "eligible": 94554,
+        "groupBy": "Label",
+        "label": "Projets/2026",
+        "read": "Read",
+        "rows": 112837
+      },
+      {
+        "eligible": 93895,
+        "groupBy": "Label",
+        "label": "Reçus",
+        "read": "Read",
+        "rows": 111844
+      },
+      {
+        "eligible": 92241,
+        "groupBy": "Label",
+        "label": "Newsletters",
+        "read": "Read",
+        "rows": 111258
+      },
+      {
+        "eligible": 87900,
+        "groupBy": "Label",
+        "label": "Work",
+        "read": "Read",
+        "rows": 106298
+      },
+      {
+        "eligible": 50192,
+        "groupBy": "Label",
+        "label": "",
+        "read": "Read",
+        "rows": 79722
+      },
+      {
+        "eligible": 131724,
+        "groupBy": "Year",
+        "label": "2025",
+        "read": "Read",
+        "rows": 157055
+      },
+      {
+        "eligible": 128911,
+        "groupBy": "Year",
+        "label": "2023",
+        "read": "Read",
+        "rows": 153556
+      },
+      {
+        "eligible": 129338,
+        "groupBy": "Year",
+        "label": "2022",
+        "read": "Read",
+        "rows": 154538
+      },
+      {
+        "eligible": 122405,
+        "groupBy": "Year",
+        "label": "2024",
+        "read": "Read",
+        "rows": 148267
+      },
+      {
+        "eligible": 125226,
+        "groupBy": "Year",
+        "label": "2021",
+        "read": "Read",
+        "rows": 148410
+      },
+      {
+        "eligible": 124096,
+        "groupBy": "Year",
+        "label": "2020",
+        "read": "Read",
+        "rows": 150707
+      }
+    ],
+    "groupBy": "Label",
+    "label": "Électricité & Gaz",
+    "planned": 98541,
+    "plannedBytes": 97126849790,
+    "read": "Read",
+    "rows": 114947,
+    "slices": 198,
+    "why": "no domain of the Fast fake reaches 100,000 messages (the largest holds about 3 %): the node with the most plannable rows at or under the cap among the label, year and domain levels, read filter off or on read"
+  },
+  "notMeasuredHere": {
+    "b13": "render_text and the decision-to-window latency belong to the shell (app/src-tauri), not to this bench",
+    "b3": "cargo bench -p mailscan-imap --bench purgatory (crates/imap/benches/README.md)",
+    "realGmail": "spec 07 section 18: never on the real account"
+  },
+  "secondVerification": {
+    "againstB4TargetPct": 5.9,
+    "bytesDownloaded": 18042309,
+    "ms": 236.0,
+    "note": "the amendment's second verification reads the same ids again (about the dry run's bytesDownloaded); B5's target was raised from 20 s to 24 s for it",
+    "shareOfMoveRun": 6.8
+  },
+  "spec": "docs/specs/07-purgatory.md section 13",
+  "targets": {
+    "b10_le_50ms": false,
+    "b11_le_4_5s": true,
+    "b12_le_60ms": true,
+    "b1_le_150ms": true,
+    "b2_digest_le_60ms": true,
+    "b2_le_1s": true,
+    "b4_le_4s": true,
+    "b5_le_24s": true,
+    "b6_hold_le_20ms": true,
+    "b6_le_2_5s": true,
+    "b7_lt_150mb": true,
+    "b8_p95_le_200ms": true,
+    "b9_le_3s": true
+  },
+  "templateScanMs": 2821
+}

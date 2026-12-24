@@ -1,0 +1,55 @@
+[package]
+name = "whosmailing-auth"
+description = "WhosMailing OAuth: installed-app flow with PKCE and a loopback redirect, token provider, refresh token in the OS keyring"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+default = []
+# Test-only helpers (`testing`: plaintext credential store, simulated browser) and fake endpoints in `whosmailing-net`.
+# Never default, never enabled through a normal dependency (`make check-net`).
+fake-endpoints = ["whosmailing-net/fake-endpoints"]
+
+[dependencies]
+whosmailing-net = { workspace = true }
+tokio = { workspace = true, features = ["rt", "net", "time", "io-util", "sync", "macros"] }
+tokio-util = { workspace = true }
+oauth2 = { workspace = true }
+reqwest = { workspace = true }
+open = { workspace = true }
+url = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+directories = { workspace = true }
+thiserror = { workspace = true }
+
+# The OS keyring backend per platform (spec 03 section 5.3). Linux needs `libdbus-1-dev` and `pkg-config` to build.
+[target.'cfg(windows)'.dependencies]
+keyring = { workspace = true, features = ["windows-native"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { workspace = true, features = ["apple-native"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { workspace = true, features = ["sync-secret-service", "crypto-rust"] }
+
+[dev-dependencies]
+# The crate itself with its test-only feature, so that `cargo test -p whosmailing-auth` always has `testing`
+# (plaintext store, simulated browser) and the fake endpoints of `whosmailing-net`.
+whosmailing-auth = { workspace = true, features = ["fake-endpoints"] }
+whosmailing-fake-imap = { workspace = true }
+whosmailing-net = { workspace = true, features = ["fake-endpoints"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time"] }
+# A tiny in-test HTTPS server (tests/common/stub.rs) for answers the fake never gives (a rotated refresh token,
+# a 5xx). Run-time CA and leaf from rcgen, never from a file. Already workspace dependencies (used by net and
+# fake-imap): no new crate enters the tree.
+rcgen = { workspace = true }
+tokio-rustls = { workspace = true }
+proptest = { workspace = true }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

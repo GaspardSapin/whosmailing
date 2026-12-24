@@ -1,0 +1,82 @@
+{
+  "init_bad_count": {
+    "error": {
+      "code": "badRequest",
+      "details": null,
+      "message": "demoCount must be in 1..=5000000, got 0"
+    }
+  },
+  "init_bad_seed": {
+    "error": {
+      "code": "badRequest",
+      "details": null,
+      "message": "demoSeed must be a decimal or 0x hexadecimal u64"
+    }
+  },
+  "init_contract": {
+    "ok": {
+      "accounts": [
+        {
+          "email": "demo@gmail.com",
+          "id": 0,
+          "sources": [
+            0,
+            1
+          ]
+        }
+      ],
+      "loadMs": 0,
+      "mode": "*",
+      "palette": {
+        "colors": [
+          "#7aa5f1",
+          "#75d0c0",
+          "#888ff0",
+          "#76cf9e",
+          "#de7cb2",
+          "#e07b75",
+          "#b3e25a",
+          "#e69750",
+          "#a491f3",
+          "#75d0e9",
+          "#ecc04c"
+        ],
+        "ink": "#101420",
+        "inkSecondaryAlpha": 0.85,
+        "others": "#a8adb7",
+        "unknown": "#9298a3"
+      },
+      "source": {
+        "kind": "contract"
+      },
+      "stats": {
+        "addresses": 25,
+        "bytes": 1124673044,
+        "domains": 19,
+        "generation": 0,
+        "hosts": 20,
+        "labelSets": 6,
+        "labels": 6,
+        "liveRows": 2000,
+        "rows": 2000,
+        "sources": 2,
+        "unread": 573
+      },
+      "version": "*"
+    }
+  },
+  "not_initialized_detail": {
+    "error": {
+      "code": "notInitialized",
+      "details": null,
+      "message": "the data is not loaded yet"
+    }
+  },
+  "not_initialized_level": {
+    "error": {
+      "code": "notInitialized",
+      "details": null,
+      "message": "the data is not loaded yet"
+    }
+  }
+}

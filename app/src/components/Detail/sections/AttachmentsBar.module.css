@@ -1,0 +1,78 @@
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--bg-raised);
+}
+
+.segment {
+  flex-basis: 0;
+  flex-shrink: 1;
+  min-width: 2px;
+}
+
+.seg2 {
+  background: var(--attach-2);
+}
+
+.seg3 {
+  background: var(--attach-3);
+}
+
+.seg4 {
+  background: var(--attach-4);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 26px;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.value {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.meter {
+  height: 3px;
+  margin: 4px 0 10px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--bg-raised);
+}
+
+.meterFill {
+  height: 100%;
+  background: var(--text-secondary);
+}
+
+.fine {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
